@@ -50,8 +50,8 @@ module board_template
     input  logic  [7:0] in2,
 
     // PIA pool slots 0 / 1 / 2 (chip_pool_pkg)
-    output chip_pool_pkg::pia6821p_i_t [2:0] pia_i,
-    input  chip_pool_pkg::pia6821p_o_t [2:0] pia_o,
+    output chip_pool_pkg::pia6821_i_t [2:0] pia_i,
+    input  chip_pool_pkg::pia6821_o_t [2:0] pia_o,
 
     // board RAM pool (rtl/ram_pool_pkg.sv)
     output ram_pool_pkg::pram_i_t [6:0] pr_i,

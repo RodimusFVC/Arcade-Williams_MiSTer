@@ -1,52 +1,36 @@
-//============================================================================
-//
-//  Williams Special Chip 1 / 2 (VTI VL2001 / VL2001A) block-transfer chip
 //  Copyright (C) 2026 Rodimus
-//
-//  Behaviour from MAME williams/williamsblitter.cpp (Sean Riddle's measurements). Registers at CA00-CA07:
-//    0 control (writing it starts the blit)   1 solid colour   2-3 source   4-5 destination   6 width   7 height
-//  Control: 7 no even (D7-D4), 6 no odd (D3-D0), 5 shift right one pixel, 4 solid, 3 foreground only,
-//           2 slow (one byte per 2 us), 1 destination stride 256, 0 source stride 256.
-//  SC1 needs width / height XOR 4 (size_xor); SC2 does not. A size of 0 is 1.
-//  While busy the chip halts the MPU and owns the bus: one byte per microsecond (fast), read source, read the
-//  destination (always video RAM below C000), write it back. With the window enabled, video RAM writes at or
-//  above clip_addr are dropped (Sinistar 7400, Blaster 9700); writes at C000 and up always go through.
-//  Blaster: each source byte passes through the remap PROM (blaster.col, 128 tables of 16 nibbles, selected by
-//  C940): byte = table[hi] << 4 | table[lo] (MAME williams_blitter_device::device_start).
-//
-//============================================================================
+//  SPDX-License-Identifier: BSD-3-Clause
+//  Behaviour from MAME src/mame/williams/williamsblitter.cpp (license:BSD-3-Clause,
+//  copyright-holders: Aaron Giles) and Sean Riddle's blitter measurements.
+//  Registers at CA00-CA07:
 
 module williams_sc
 (
     input  logic        clk,
     input  logic        rst,
-    input  logic        run,            // one clk per microsecond: start a byte (frozen while paused)
+    input  logic        run,
 
-    input  logic        reg_we,         // MPU register write
+    input  logic        reg_we,
     input  logic  [2:0] reg_a,
     input  logic  [7:0] reg_d,
 
-    input  logic  [2:0] size_xor,       // SC1: 4, SC2: 0
+    input  logic  [2:0] size_xor,
     input  logic [15:0] clip_addr,
     input  logic        window,
 
     input  logic        remap_en,
     input  logic  [6:0] remap_idx,
-    // ROMPOOL-2026-10-27: original ports below; the PROM (ioctl-loaded) is now rom_remap in rtl/williams_dispatcher.sv
-    // input  logic [10:0] remap_wa,       // PROM load (ioctl)
-    // input  logic  [7:0] remap_wd,
-    // input  logic        remap_we,
-    output logic [10:0] remap_a_a,      // PROM read port A (high nibble table entry)
+    output logic [10:0] remap_a_a,
     input  logic  [7:0] remap_a_q,
-    output logic [10:0] remap_b_a,      // PROM read port B (low nibble table entry)
+    output logic [10:0] remap_b_a,
     input  logic  [7:0] remap_b_q,
 
     output logic        busy,
-    output logic [15:0] a,              // bus master while busy
+    output logic [15:0] a,
     output logic  [7:0] dout,
     output logic        we,
-    input  logic  [7:0] din,            // bus read data (the MPU read path, at a)
-    input  logic  [7:0] vram_q          // video RAM read data (at a)
+    input  logic  [7:0] din,
+    input  logic  [7:0] vram_q
 );
 
 logic [7:0] ctrl = 8'd0, solid = 8'd0, width = 8'd0, height = 8'd0;
@@ -57,34 +41,25 @@ wire slow = ctrl[2], dst256 = ctrl[1], src256 = ctrl[0];
 
 logic [7:0]  w, x, h, y;
 logic [15:0] src, dst, srow, drow;
-logic [3:0]  pix = 4'd0;                // shift: the last source byte's odd pixel (carried across rows)
+logic [3:0]  pix = 4'd0;
 logic [7:0]  sdat;
 logic [3:0]  st = 4'd0;
 logic [7:0]  raw;
 logic [7:0]  map_hi, map_lo;
 
-// ROMPOOL-2026-10-27: original instance below, now rom_remap in the dispatcher (its port A address is muxed with the
-// ioctl load address there)
-// dpram_dc #(.widthad_a(11)) remap_prom
-// (
-//     .clock_a(clk), .address_a(remap_we ? remap_wa : {remap_idx, raw[7:4]}), .data_a(remap_wd), .wren_a(remap_we),
-//     .q_a(map_hi),
-//     .clock_b(clk), .address_b({remap_idx, raw[3:0]}), .q_b(map_lo)
-// );
 assign remap_a_a = {remap_idx, raw[7:4]};
 assign remap_b_a = {remap_idx, raw[3:0]};
 assign map_hi    = remap_a_q;
 assign map_lo    = remap_b_q;
 wire [7:0] rval = remap_en ? {map_hi[3:0], 4'd0} | map_lo : raw;
-logic        half = 1'b0;               // slow mode: every other microsecond
+logic        half = 1'b0;
 
 wire [7:0] wsz = width  ^ {5'd0, size_xor};
 wire [7:0] hsz = height ^ {5'd0, size_xor};
 
-// which pixel of the byte is written: the even / odd inhibits, inverted for a zero pixel in foreground-only mode
 wire wr_even = (fg_only && sdat[7:4] == 4'd0) ? no_even : ~no_even;
 wire wr_odd  = (fg_only && sdat[3:0] == 4'd0) ? no_odd  : ~no_odd;
-wire [7:0] keep = {{4{~wr_even}}, {4{~wr_odd}}};    // destination bits kept
+wire [7:0] keep = {{4{~wr_even}}, {4{~wr_odd}}};
 
 always_ff @(posedge clk) begin
     we <= 1'b0;
@@ -121,11 +96,11 @@ always_ff @(posedge clk) begin
                       half <= ~half;
                       if (!slow || half) begin a <= src; st <= 4'd1; end
                   end
-            4'd4: begin                                     // source byte
+            4'd4: begin
                       raw <= din;
                       st  <= 4'd5;
                   end
-            4'd7: begin                                     // remapped (2 clocks for the PROM)
+            4'd7: begin
                       if (shift) begin
                           pix  <= rval[3:0];
                           sdat <= {pix, rval[7:4]};
@@ -134,18 +109,17 @@ always_ff @(posedge clk) begin
                       a  <= dst;
                       st <= 4'd8;
                   end
-            4'd11: begin                                    // destination byte, write back
+            4'd11: begin
                       dout <= ((dst < 16'hC000 ? vram_q : din) & keep) | ((solid_m ? solid : sdat) & ~keep);
                       we   <= !window || dst < clip_addr || dst >= 16'hC000;
                       st   <= 4'd12;
                   end
-            4'd13: begin                                    // advance
+            4'd13: begin
                       if (x == w - 8'd1) begin
                           x <= 8'd0;
                           if (y == h - 8'd1)
                               busy <= 1'b0;
                           y <= y + 8'd1;
-                          // the next row; with stride 256 the row step wraps in the low byte (PlayBall!)
                           if (dst256) begin drow <= {drow[15:8], drow[7:0] + 8'd1}; dst <= {drow[15:8], drow[7:0] + 8'd1}; end
                           else        begin drow <= drow + {8'd0, w}; dst <= drow + {8'd0, w}; end
                           if (src256) begin srow <= {srow[15:8], srow[7:0] + 8'd1}; src <= {srow[15:8], srow[7:0] + 8'd1}; end

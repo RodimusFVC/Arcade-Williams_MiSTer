@@ -27,8 +27,7 @@
     <num_buttons>5</num_buttons>
     <buttons names="Thrust,Fire,Smart Bomb,Hyperspace,Coin,Start,-,Pause,Reverse,-,Advance,Auto Up,HS Reset" default="A,B,X,Y,Select,Start,L,R"/>
 
-    <!-- Index 0: ROM pool image (8 x 4K pages: C000 window pages 1-7, D000-FFFF, sound; map in index 1 bytes 148-173),
-         rtl/williams_board.sv. Part list from tools/make_mra.py layout() -->
+    <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="defender.zip">
         <part crc="6870e8a5" name="defend.9"/>
         <part crc="f1f88938" name="defend.12"/>
@@ -46,13 +45,7 @@
         <part crc="fefd5b48" name="video_sound_rom_1.ic12"/>
     </rom>
 
-    <!-- Index 1: board variant, flags, port idle levels, DIP sources, input map (see Arcade-Williams.sv)
-         Pads are independent; pad 2 Start = Start 2P
-         IN0: Fire (Btn 2), Thrust (Btn 1), Smart Bomb, Hyperspace, Start 2, Start 1, Reverse (Btn 5), Down
-         IN1: Up
-         IN2: Auto Up / Manual Down (key 0), Advance (key 9), Coin 3, High Score Reset (key 8), Coin 1, Coin 2, Tilt
-         Bytes 185-188 Updated Controls (Arcade-Williams.sv): flags, ship facing RAM address low / high, bit + polarity -->
-
+    <!-- Index 1: Config -->
     <rom index="1">
         <part>
             00 00 00 00 00 00 00 00 00 00 00 00 80 80 80 80
@@ -70,7 +63,7 @@
         </part>
     </rom>
 
-    <!-- Index 4: CMOS RAM (256 x 4, stored as bytes) -->
+    <!-- Index 4: NVRAM -->
     <nvram index="4" size="256"/>
 
     <remark>Defender (Red Label) (Williams)</remark>

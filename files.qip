@@ -7,14 +7,14 @@ set_global_assignment -name SYSTEMVERILOG_FILE rtl/williams_dispatcher.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/williams_updctl.sv
 
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/williams1/williams1_main.sv
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/williams1/williams_sc.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/williams_sc/williams_sc.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/williams1/williams2_video.sv
 set_global_assignment -name SEARCH_PATH rtl/boards/williams1
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/williams_snd/williams_sndbd.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/williams_snd/williams_bg.sv
 
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/sound/pia6821.sv
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/sound/hc55516.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/pia6821/pia6821.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/hc55516/hc55516.sv
 set_global_assignment -name QIP_FILE rtl/sound/jt51/jt51.qip
 
 set_global_assignment -name VERILOG_FILE rtl/cpu/MC6809/mc6809is.v
