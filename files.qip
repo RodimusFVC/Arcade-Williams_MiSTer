@@ -15,7 +15,14 @@ set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/williams_snd/williams_
 
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/pia6821/pia6821.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/hc55516/hc55516.sv
-set_global_assignment -name QIP_FILE rtl/sound/jt51/jt51.qip
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/ym2151sv/ym2151sv_tables.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/ym2151sv/ym2151sv_lfo.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/ym2151sv/ym2151sv_pg.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/ym2151sv/ym2151sv_eg.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/ym2151sv/ym2151sv_op.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/ym2151sv/ym2151sv_fp.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/ym2151sv/ym2151sv.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/ym2151sv/ym2151sv_fleet.sv
 
 set_global_assignment -name VERILOG_FILE rtl/cpu/MC6809/mc6809is.v
 set_global_assignment -name VERILOG_FILE rtl/cpu/jt680x/jt680x.v

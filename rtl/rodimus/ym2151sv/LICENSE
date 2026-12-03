@@ -1,0 +1,56 @@
+Copyright (C) 2026 Rodimus
+
+ym2151sv: Yamaha YM2151 (OPM) FM synthesizer in SystemVerilog (also the YM2164 / OPP as MAME models it), own design
+from the behaviour of the MAME model (MAME's ym2151_device on the ymfm library).
+
+Upstream attribution
+--------------------
+  rtl/ym2151sv*.sv (behaviour, timing and quirks; the sine / power / envelope-increment / DT1 / key-code-to-phase
+  tables in rtl/ym2151sv_tables.sv are generated from ymfm's source by verify/gen_tables.py; ymfm credits the phase
+  table to David Viens' analysis of the chip), verify/mame/*, verify/gen_tables.py, verify/ref_api.cpp
+    derived from : MAME src/devices/sound/ymopm.cpp, ymopm.h, ymfm_mame.h
+                   MAME 3rdparty/ymfm/src/ymfm_opm.cpp, ymfm_opm.h, ymfm_fm.ipp, ymfm_fm.h, ymfm.h
+                   (verify/mame/ also carries ymfm_ssg.h, needed to compile ymfm_mame.h)
+    authors      : Aaron Giles (MAME copyright-holder of ymopm.* / ymfm_mame.h; ymfm: "Copyright (c) 2021, Aaron Giles")
+    license      : BSD-3-Clause (ymfm's own licence text: verify/mame/3rdparty/ymfm/LICENSE, kept unchanged)
+
+  verify/shim/*, verify/tb_ym2151.cpp, verify/ref_selftest.cpp, verify/run_full.py, verify/run_mutants.py,
+  verify/Makefile, verify/make_scratch_pkg.py
+    adapted from our own ym3526sv/verify/ (same licence as this folder).
+
+Not derived from any other FPGA implementation of the OPM.
+
+Everything in this chip folder is distributed under the BSD 3-Clause License below.
+
+BSD 3-Clause License
+--------------------
+
+Copyright (c) 2026 Rodimus
+Copyright (c) 2021, Aaron Giles
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT
+HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

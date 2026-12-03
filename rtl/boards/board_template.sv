@@ -5,7 +5,7 @@
 //  Boards never instantiate a CPU, sound chip, ROM store or board RAM. They live ONCE in the dispatcher
 //  rtl/williams_dispatcher.sv: main MC6809E m6809r_0 (this board's cpu_* ports), BG-board MC68B09E m6809r_1, sound
 //  MC6808s m6800_0 / m6800_1, PIAs pia6821[3:0] (slot 0 = interface PIA, 1 = ROM-board PIA, 2 = shared by variant,
-//  3 = sound board), hc55516_0, jt51_0 (chip_pool_pkg buses); the shared ROM pool (rom_pool: main bus rom_a / rom_d,
+//  3 = sound board), hc55516_0, ym2151_0 (chip_pool_pkg buses); the shared ROM pool (rom_pool: main bus rom_a / rom_d,
 //  time-shared sound / tile readers), rom_remap (Blaster remap PROM) and the eight board RAM pool blocks
 //  (ram_pool_pkg: 0 = 32K video low, 1 = 16K video high, 2 = 4K D000 RAM | BG board RAM, 3 = 2K tile RAM,
 //  4 = 1K CMOS (port B = NVRAM), 5 = 1K palette low | second sound board RAM, 6 = 1K palette high, 7 = 256 B sound

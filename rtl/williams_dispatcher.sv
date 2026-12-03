@@ -112,7 +112,7 @@ end
 //   pia6821[2]: Speed Ball third PIA | second sound board PIA (Blaster, cockpit) | Joust 2 BG board PIA
 //   pia6821[3]: sound board PIA
 //   hc55516_0:  sound board CVSD decoder (Sinistar, PlayBall!, cockpit, Joust 2 BG board clock / digit; the second
-//   jt51_0:     Joust 2 BG board YM2151
+//   ym2151_0:   Joust 2 BG board YM2151
 wire blaster = (variant == 8'd11);
 wire cockpit = (variant == 8'd17);
 
@@ -205,17 +205,9 @@ hc55516 hc55516_0
 assign hc55516_0_o.out = hc55516_0_out;
 assign snd2_hc_o       = '0;
 
-chip_pool_pkg::jt51_i_t jt51_0_i;
-chip_pool_pkg::jt51_o_t jt51_0_o;
-logic signed [15:0] jt51_0_l, jt51_0_r;
-jt51 jt51_0
-(
-    .rst(jt51_0_i.rst), .clk(clk), .cen(jt51_0_i.cen), .cen_p1(jt51_0_i.cen_p1),
-    .cs_n(jt51_0_i.cs_n), .wr_n(jt51_0_i.wr_n), .a0(jt51_0_i.a0), .din(jt51_0_i.din), .dout(jt51_0_o.dout),
-    .ct1(), .ct2(), .irq_n(jt51_0_o.irq_n), .sample(), .left(jt51_0_l), .right(jt51_0_r), .xleft(), .xright()
-);
-assign jt51_0_o.left  = jt51_0_l;
-assign jt51_0_o.right = jt51_0_r;
+chip_pool_pkg::ym2151_i_t ym2151_0_i;
+chip_pool_pkg::ym2151_o_t ym2151_0_o;
+ym2151sv_fleet ym2151_0 (.clk(clk), .i(ym2151_0_i), .o(ym2151_0_o));
 
 chip_pool_pkg::williams_sc_i_t williams_sc_0_i;
 chip_pool_pkg::williams_sc_o_t williams_sc_0_o;
@@ -344,7 +336,7 @@ williams_bg bg_b
     .rom_sel(bg_sel), .rom_a(bg_a), .rom_d(snd2_d),
     .cvsd_clk(bg_cvsd_clk), .cvsd_digit(bg_cvsd_digit),
     .audio(bg_out),
-    .m6809r_i(m6809r_1_i), .m6809r_o(m6809r_1_o), .pia_i(bg_pia_i), .pia_o(bg_pia_o), .jt51_i(jt51_0_i), .jt51_o(jt51_0_o), .pr_i(bg_pr_i), .pr_o(bg_pr_o)
+    .m6809r_i(m6809r_1_i), .m6809r_o(m6809r_1_o), .pia_i(bg_pia_i), .pia_o(bg_pia_o), .ym2151_i(ym2151_0_i), .ym2151_o(ym2151_0_o), .pr_i(bg_pr_i), .pr_o(bg_pr_o)
 );
 
 wire signed [17:0] j2_mix = $signed({{2{snd_l[15]}}, snd_l}) + $signed({{2{bg_out[15]}}, bg_out}) +

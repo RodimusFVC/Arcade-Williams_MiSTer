@@ -25,8 +25,8 @@ module williams_bg
     input  chip_pool_pkg::m6809r_o_t    m6809r_o,
     output chip_pool_pkg::pia6821_i_t  pia_i,
     input  chip_pool_pkg::pia6821_o_t  pia_o,
-    output chip_pool_pkg::jt51_i_t      jt51_i,
-    input  chip_pool_pkg::jt51_o_t      jt51_o,
+    output chip_pool_pkg::ym2151_i_t    ym2151_i,
+    input  chip_pool_pkg::ym2151_o_t    ym2151_o,
     output ram_pool_pkg::pram_i_t       pr_i,
     input  ram_pool_pkg::pram_o_t       pr_o
 );
@@ -144,25 +144,19 @@ always_ff @(posedge clk) begin
 end
 
 wire        ca2_pin = ca2_oe ? ca2_o : 1'b1;
-logic       ca2_d = 1'b1;
-logic [5:0] ym_rcnt = 6'd0;
-always_ff @(posedge clk) begin
-    ca2_d <= ca2_pin;
-    if (ca2_pin && !ca2_d) ym_rcnt <= 6'd63;
-    else if (ym_rcnt != 6'd0) ym_rcnt <= ym_rcnt - 6'd1;
-end
 
-assign jt51_i.rst    = reset || ym_rcnt != 6'd0;
-assign jt51_i.cen    = ym_cen;
-assign jt51_i.cen_p1 = ym_p1;
-assign jt51_i.cs_n   = !(ym_wr || (cs_ym && rnw));
-assign jt51_i.wr_n   = !ym_wr;
-assign jt51_i.a0     = ym_wr ? ym_a0 : a[0];
-assign jt51_i.din    = ym_din;
-assign ym_do    = jt51_o.dout;
-assign ym_irq_n = jt51_o.irq_n;
-assign ym_l     = jt51_o.left;
-assign ym_r     = jt51_o.right;
+assign ym2151_i.rst  = reset;
+assign ym2151_i.ce   = ym_cen;
+assign ym2151_i.cs_n = !(ym_wr || (cs_ym && rnw));
+assign ym2151_i.we_n = !ym_wr;
+assign ym2151_i.rd_n = !(cs_ym && rnw);
+assign ym2151_i.a0   = ym_wr ? ym_a0 : a[0];
+assign ym2151_i.din  = ym_din;
+assign ym2151_i.ic_n = ca2_pin;                   // PIA CA2 = YM2151 /IC: writes ignored while low, reset on the rise
+assign ym_do    = ym2151_o.dout;
+assign ym_irq_n = ym2151_o.irq_n;
+assign ym_l     = ym2151_o.left;
+assign ym_r     = ym2151_o.right;
 
 always_comb begin
     if      (cs_ram) cpu_di = ram_q;
