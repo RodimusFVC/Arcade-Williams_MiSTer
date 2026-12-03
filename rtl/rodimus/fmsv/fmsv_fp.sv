@@ -1,10 +1,10 @@
 // Copyright (C) 2026 Rodimus
-// ym2151sv_fp: the YM3012 DAC's floating point as MAME models it (ymfm roundtrip_fp): a sum outside the 16-bit range
-// gives the clamp value as it is; otherwise the bits below the 10-bit mantissa are cleared (towards minus infinity):
-// magnitude >= 16384 drops 6 bits, >= 8192 5, ... >= 512 1.
+// fmsv_fp: the YM3012 / YM3014 DAC's floating point as MAME models it (ymfm roundtrip_fp): a sum outside the 16-bit
+// range gives the clamp value as it is; otherwise the bits below the 10-bit mantissa are cleared (towards minus
+// infinity): magnitude >= 16384 drops 6 bits, >= 8192 5, ... >= 512 1.
 // Based on MAME 3rdparty/ymfm/src/ymfm.h roundtrip_fp (Aaron Giles, BSD-3-Clause)
 
-module ym2151sv_fp (
+module fmsv_fp (
     input  logic signed [19:0] x,               // channel sum
     output logic signed [15:0] y                // DAC value (MAME stream integer)
 );

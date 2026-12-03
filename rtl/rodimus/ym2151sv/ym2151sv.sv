@@ -9,8 +9,9 @@
 // shared datapath (see README for the clock requirement and the timing contract). Data writes, /IC, timer A expiries
 // with CSM and sample ticks go through one queue in arrival order, so a register write lands in the first sample
 // computed after it. The bus side (address latch, busy flag, CT pins, timers, status, IRQ) runs at the pins, in real
-// time. Engine parts in their own modules: ym2151sv_lfo (LFO + noise), ym2151sv_pg (phase step), ym2151sv_eg (key
-// state + envelope), ym2151sv_op (operator output), ym2151sv_fp (YM3012 output format), ym2151sv_tables (ROMs).
+// time. OPM parts in their own modules: ym2151sv_lfo (LFO + noise), ym2151sv_pg (phase step), ym2151sv_tables (DT1,
+// phase table). The FM engine shared with our other Yamaha FM chips (Rodimus_Chips_MiSTer/fmsv): fmsv_rate / fmsv_eg
+// (effective rates, key state + envelope), fmsv_op (operator output, sine + power ROM), fmsv_fp (YM3012 format).
 
 module ym2151sv #(
     parameter int QLOG2 = 5                     // bus event queue depth = 2 ** QLOG2
@@ -50,6 +51,7 @@ localparam logic [3:0] S_D    = 4'd6;
 localparam logic [3:0] S_E    = 4'd7;
 localparam logic [3:0] S_FIN  = 4'd8;
 localparam logic [3:0] S_CLR  = 4'd9;           // RAM clear sweep (rst, /IC): 32 clk
+localparam logic [3:0] S_D2   = 4'd10;          // operator 4 output (after S_D)
 
 localparam logic [1:0] EG_RL = 2'd3;            // ymfm EG_RELEASE (4)
 
@@ -296,24 +298,25 @@ logic        cx_after;                           // a CSM timer A expiry queued 
 logic [2:0]  ch_cur;                             // channel being computed
 logic [1:0]  k_cur;                              // operator of the channel in ymfm's order: offsets ch, +16, +8, +24
 
-// channel registers 20-27 / 28-2F / 30-37 / 38-3F, indexed by channel
-(* ramstyle = "MLAB, no_rw_check" *) logic [7:0] m20 [0:7];   // RL, FB, CON
-(* ramstyle = "MLAB, no_rw_check" *) logic [6:0] m28 [0:7];   // KC
-(* ramstyle = "MLAB, no_rw_check" *) logic [5:0] m30 [0:7];   // KF (bits 7:2)
-(* ramstyle = "MLAB, no_rw_check" *) logic [4:0] m38 [0:7];   // PMS (6:4), AMS (1:0)
-// operator registers 40-5F ... E0-FF, indexed by operator (address bits 4:0)
-(* ramstyle = "MLAB, no_rw_check" *) logic [6:0] m40 [0:31];  // DT1, MUL
-(* ramstyle = "MLAB, no_rw_check" *) logic [6:0] m60 [0:31];  // TL
-(* ramstyle = "MLAB, no_rw_check" *) logic [6:0] m80 [0:31];  // KS (7:6), AR
-(* ramstyle = "MLAB, no_rw_check" *) logic [5:0] ma0 [0:31];  // AMS-EN (7), D1R
-(* ramstyle = "MLAB, no_rw_check" *) logic [6:0] mc0 [0:31];  // DT2 (7:6), D2R
-(* ramstyle = "MLAB, no_rw_check" *) logic [7:0] me0 [0:31];  // D1L, RR
-logic [7:0]  q20m, q20, q38m, q38;
-logic [6:0]  q28m, q28;
-logic [5:0]  q30m, q30;
-logic [6:0]  q40m, q40, q60m, q60, q80m, q80, qc0m, qc0;
-logic [5:0]  qa0m, qa0;
-logic [7:0]  qe0m, qe0;
+// register RAMs (M10K, one byte lane per register group, byte enables):
+//   regc (by channel):  lane 0 = 20 RL / FB / CON, 1 = 28 KC, 2 = 30 KF (bits 7:2), 3 = 38 PMS (6:4) / AMS (1:0)
+//   rega (by operator): lane 0 = 40 DT1 / MUL, 1 = 60 TL, 2 = 80 KS (7:6) / AR, 3 = A0 AMS-EN (7) / D1R
+//   regb (by operator): lane 0 = C0 DT2 (7:6) / D2R, 1 = E0 D1L / RR
+(* ramstyle = "M10K, no_rw_check" *) logic [3:0][7:0] regc [0:7];
+(* ramstyle = "M10K, no_rw_check" *) logic [3:0][7:0] rega [0:31];
+(* ramstyle = "M10K, no_rw_check" *) logic [1:0][7:0] regb [0:31];
+logic [3:0][7:0] rc_q, ra_q, rc_wd, ra_wd;
+logic [1:0][7:0] rb_q, rb_wd;
+logic [3:0]  rc_be, ra_be;
+logic [1:0]  rb_be;
+logic [2:0]  rc_wa;
+logic [4:0]  ra_wa;
+logic [7:0]  q20, q38;
+logic [6:0]  q28;
+logic [5:0]  q30;
+logic [6:0]  q40, q60, q80, qc0;
+logic [5:0]  qa0;
+logic [7:0]  qe0;
 logic        bk_we;
 logic [7:0]  bk_a;
 logic [7:0]  bk_d;
@@ -338,52 +341,55 @@ assign bk_we = pop && qhead[18];
 assign bk_a  = qhead[15:8];
 assign bk_d  = qhead[7:0];
 
-always_ff @(posedge clk) begin
+// register RAM write ports: the clear sweep (all lanes, reset values) or a queued data write (one lane)
+always_comb begin
+    rc_wa = clr ? ccnt[2:0] : bk_a[2:0];
+    ra_wa = clr ? ccnt : bk_a[4:0];
+    rc_wd = clr ? {8'd0, 8'd0, 8'd0, 8'hc0} : {{3'd0, bk_d[6:4], bk_d[1:0]}, {2'd0, bk_d[7:2]}, {1'b0, bk_d[6:0]}, bk_d};
+    ra_wd = clr ? 32'd0 : {{2'd0, bk_d[7], bk_d[4:0]}, {1'b0, bk_d[7:6], bk_d[4:0]}, {1'b0, bk_d[6:0]}, {1'b0, bk_d[6:0]}};
+    rb_wd = clr ? 16'd0 : {bk_d, {1'b0, bk_d[7:6], bk_d[4:0]}};
+    rc_be = 4'd0;
+    ra_be = 4'd0;
+    rb_be = 2'd0;
     if (clr) begin
-        if (ccnt[4:3] == 2'b00) begin
-            m20[ccnt[2:0]] <= 8'hc0;
-            m28[ccnt[2:0]] <= 7'd0;
-            m30[ccnt[2:0]] <= 6'd0;
-            m38[ccnt[2:0]] <= 5'd0;
-        end
-        m40[ccnt] <= 7'd0;
-        m60[ccnt] <= 7'd0;
-        m80[ccnt] <= 7'd0;
-        ma0[ccnt] <= 6'd0;
-        mc0[ccnt] <= 7'd0;
-        me0[ccnt] <= 8'd0;
-    end else begin
-        if (bk_we && bk_a[7:3] == 5'b00100)
-            m20[bk_a[2:0]] <= bk_d;
-        if (bk_we && bk_a[7:3] == 5'b00101)
-            m28[bk_a[2:0]] <= bk_d[6:0];
-        if (bk_we && bk_a[7:3] == 5'b00110)
-            m30[bk_a[2:0]] <= bk_d[7:2];
-        if (bk_we && bk_a[7:3] == 5'b00111)
-            m38[bk_a[2:0]] <= {bk_d[6:4], bk_d[1:0]};
-        if (bk_we && bk_a[7:5] == 3'd2)
-            m40[bk_a[4:0]] <= bk_d[6:0];
-        if (bk_we && bk_a[7:5] == 3'd3)
-            m60[bk_a[4:0]] <= bk_d[6:0];
-        if (bk_we && bk_a[7:5] == 3'd4)
-            m80[bk_a[4:0]] <= {bk_d[7:6], bk_d[4:0]};
-        if (bk_we && bk_a[7:5] == 3'd5)
-            ma0[bk_a[4:0]] <= {bk_d[7], bk_d[4:0]};
-        if (bk_we && bk_a[7:5] == 3'd6)
-            mc0[bk_a[4:0]] <= {bk_d[7:6], bk_d[4:0]};
-        if (bk_we && bk_a[7:5] == 3'd7)
-            me0[bk_a[4:0]] <= bk_d;
+        rc_be = (ccnt[4:3] == 2'b00) ? 4'hf : 4'h0;
+        ra_be = 4'hf;
+        rb_be = 2'h3;
+    end else if (bk_we) begin
+        if (bk_a[7:5] == 3'd1)
+            rc_be[bk_a[4:3]] = 1'b1;
+        if (bk_a[7:5] >= 3'd2 && bk_a[7:5] <= 3'd5)
+            ra_be[bk_a[6:5] ^ 2'b10] = 1'b1;          // 40 / 60 / 80 / A0 -> lanes 0-3
+        if (bk_a[7:5] == 3'd6)
+            rb_be[0] = 1'b1;
+        if (bk_a[7:5] == 3'd7)
+            rb_be[1] = 1'b1;
     end
-    q20m <= m20[ch_ra];
-    q28m <= m28[ch_ra];
-    q30m <= m30[ch_ra];
-    q38m <= {m38[ch_ra][4:2], 3'b000, m38[ch_ra][1:0]};
-    q40m <= m40[op_ra];
-    q60m <= m60[op_ra];
-    q80m <= m80[op_ra];
-    qa0m <= ma0[op_ra];
-    qc0m <= mc0[op_ra];
-    qe0m <= me0[op_ra];
+end
+
+always_ff @(posedge clk) begin
+    if (rc_be[0]) regc[rc_wa][0] <= rc_wd[0];
+    if (rc_be[1]) regc[rc_wa][1] <= rc_wd[1];
+    if (rc_be[2]) regc[rc_wa][2] <= rc_wd[2];
+    if (rc_be[3]) regc[rc_wa][3] <= rc_wd[3];
+    rc_q <= regc[ch_ra];
+end
+
+always_ff @(posedge clk) begin
+    if (ra_be[0]) rega[ra_wa][0] <= ra_wd[0];
+    if (ra_be[1]) rega[ra_wa][1] <= ra_wd[1];
+    if (ra_be[2]) rega[ra_wa][2] <= ra_wd[2];
+    if (ra_be[3]) rega[ra_wa][3] <= ra_wd[3];
+    ra_q <= rega[op_ra];
+end
+
+always_ff @(posedge clk) begin
+    if (rb_be[0]) regb[ra_wa][0] <= rb_wd[0];
+    if (rb_be[1]) regb[ra_wa][1] <= rb_wd[1];
+    rb_q <= regb[op_ra];
+end
+
+always_ff @(posedge clk) begin
     if (op_we)
         opmem[op_wa] <= op_wd;
     op_rq <= opmem[op_ra];
@@ -393,16 +399,16 @@ always_ff @(posedge clk) begin
 end
 
 always_comb begin
-    q20 = q20m;
-    q28 = q28m;
-    q30 = q30m;
-    q38 = q38m;
-    q40 = q40m;
-    q60 = q60m;
-    q80 = q80m;
-    qa0 = qa0m;
-    qc0 = qc0m;
-    qe0 = qe0m;
+    q20 = rc_q[0];
+    q28 = rc_q[1][6:0];
+    q30 = rc_q[2][5:0];
+    q38 = {rc_q[3][4:2], 3'b000, rc_q[3][1:0]};
+    q40 = ra_q[0][6:0];
+    q60 = ra_q[1][6:0];
+    q80 = ra_q[2][6:0];
+    qa0 = ra_q[3][5:0];
+    qc0 = rb_q[0][6:0];
+    qe0 = rb_q[1];
 end
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -422,7 +428,7 @@ always_comb begin
         k_nx  = k_cur + 2'd1;
     end
     opn_nx = {k_nx[0], k_nx[1], ch_nx};
-    if (st == S_B || st == S_C || st == S_D)
+    if (st == S_B || st == S_C || st == S_D || st == S_D2)
         op_ra = opn_nx;
     else if (st == S_E)
         op_ra = {2'b00, ch_cur + 3'd1};
@@ -444,7 +450,7 @@ ym2151sv_lfo u_lfo (
 );
 
 // ---------------------------------------------------------------------------------------------------------------
-// operator: key state (S_A) + envelope (S_B), phase step (S_A -> S_B), output (S_C -> the next S_A, or S_D)
+// operator: key state (S_A) + envelope (S_B), phase step (S_A -> S_B), output (S_C -> the next S_B, or S_D2)
 // ---------------------------------------------------------------------------------------------------------------
 logic [19:0] o_ph;
 logic [9:0]  o_att;
@@ -452,7 +458,7 @@ logic [1:0]  o_st;
 logic        o_key;
 logic [9:0]  e_att;
 logic [1:0]  e_st;
-logic        e_key, e_phz, e_act;
+logic        e_key, e_phz, e_act, e_invn, e_dpn, e_phz2;
 logic [19:0] pg_step;
 
 always_comb begin
@@ -462,10 +468,21 @@ always_comb begin
     o_key = op_rq[0];
 end
 
-ym2151sv_eg u_eg (
-    .clk(clk), .att(o_att), .st(o_st), .key(o_key), .prep(prep), .keyin(kon[opn] | csm_pend), .ar(q80[4:0]),
-    .d1r(qa0[4:0]), .d2r(qc0[4:0]), .rr(qe0[3:0]), .d1l(qe0[7:4]), .ks(q80[6:5]), .kcode(q28[6:2]), .key_n(e_key),
-    .phz(e_phz), .act(e_act), .egclk(egcnt[1:0] == 2'd0), .egc(egcnt[15:2]), .att_n(e_att), .st_n(e_st)
+// envelope rates (OPM: AR / D1R / D2R x 2, RR x 4 + 2, each + the key code >> (3 - KS))
+logic [4:0]  ksr;
+logic [5:0]  r_ar, r_dr, r_sr, r_rr;
+
+assign ksr = q28[6:2] >> (q80[6:5] ^ 2'd3);
+
+fmsv_rate u_rar (.raw({q80[4:0], 1'b0}), .ksr(ksr), .rate(r_ar));
+fmsv_rate u_rdr (.raw({qa0[4:0], 1'b0}), .ksr(ksr), .rate(r_dr));
+fmsv_rate u_rsr (.raw({qc0[4:0], 1'b0}), .ksr(ksr), .rate(r_sr));
+fmsv_rate u_rrr (.raw({qe0[3:0], 2'b10}), .ksr(ksr), .rate(r_rr));
+
+fmsv_eg #(.HELD(0)) u_eg (
+    .clk(clk), .att(o_att), .st(o_st), .key(o_key), .inv(1'b0), .dp(1'b0), .prep(prep), .keyin(kon[opn] | csm_pend), .ar(r_ar), .dr(r_dr),
+    .sr(r_sr), .rr(r_rr), .sl4(qe0[7:4]), .ssg(4'd0), .key_n(e_key), .phz(e_phz), .act(e_act), .egclk(egcnt[1:0] == 2'd0),
+    .egc(egcnt[15:2]), .att_n(e_att), .st_n(e_st), .inv_n(e_invn), .dp_n(e_dpn), .phz2(e_phz2)
 );
 
 ym2151sv_pg u_pg (
@@ -541,8 +558,15 @@ always_comb begin
     endcase
 end
 
-ym2151sv_op u_op (
-    .clk(clk), .ph10(w_ph[19:10]), .mod10(mod10), .att(w_att), .tl(w_tl), .amen(w_amen), .amoff(amoff),
+// operator output: index = phase + modulation, total level in attenuation units, AM when enabled
+logic [9:0]  op_idx, op_tl, op_am;
+
+assign op_idx = w_ph[19:10] + mod10;
+assign op_tl  = {w_tl, 3'b000};
+assign op_am  = w_amen ? amoff : 10'd0;
+
+fmsv_op u_op (
+    .clk(clk), .idx(op_idx), .ws(2'd0), .att(w_att), .inv(1'b0), .tl(op_tl), .am(op_am),
     .noise(nen && ch_cur == 3'd7 && k_cur == 2'd3), .nst(nst), .val(ov)
 );
 
@@ -576,8 +600,8 @@ end
 logic signed [19:0] acc_l, acc_r;
 logic signed [15:0] fp_l, fp_r;
 
-ym2151sv_fp u_fpl (.x(acc_l), .y(fp_l));
-ym2151sv_fp u_fpr (.x(acc_r), .y(fp_r));
+fmsv_fp u_fpl (.x(acc_l), .y(fp_l));
+fmsv_fp u_fpr (.x(acc_r), .y(fp_r));
 
 // ---------------------------------------------------------------------------------------------------------------
 // sequencer
@@ -693,15 +717,15 @@ always_ff @(posedge clk) begin
                 w_tl   <= q60;
                 w_amen <= qa0[5];
                 actacc <= actacc | e_act;
+                st     <= S_B;
+            end
+            S_B: begin                                   // envelope step, phase step; previous operator's output
                 case (k_cur)
                     2'd1:    o1 <= ov;
                     2'd2:    o2 <= ov;
                     2'd3:    o3 <= ov;
                     default: ;
                 endcase
-                st     <= S_B;
-            end
-            S_B: begin                                   // envelope step, phase step
                 w_att <= e_att;
                 w_st  <= e_st;
                 w_ph  <= ph_n;
@@ -715,7 +739,9 @@ always_ff @(posedge clk) begin
                     st    <= S_A;
                 end
             end
-            S_D: begin                                   // operator 4 output
+            S_D:                                         // operator 4: power table read
+                st <= S_D2;
+            S_D2: begin                                  // operator 4 output
                 o4 <= ov;
                 st <= S_E;
             end
@@ -760,6 +786,7 @@ end
 
 // bits computed but not needed
 logic unused_bits;
-assign unused_bits = ^{rd_n, q38[4:2], fsum[2:0], s12[14:11], s12[0], s13[14:11], s13[0], s23[14:11], s23[0]};
+assign unused_bits = ^{rd_n, e_invn, e_dpn, e_phz2, q38[4:2], rc_q[1][7], rc_q[2][7:6], rc_q[3][7:5], ra_q[0][7], ra_q[1][7], ra_q[2][7],
+                       ra_q[3][7:6], rb_q[0][7], fsum[2:0], s12[14:11], s12[0], s13[14:11], s13[0], s23[14:11], s23[0]};
 
 endmodule
