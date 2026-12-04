@@ -26,8 +26,8 @@ module williams_sndbd
     output logic [15:0] rom_a,
     input  logic  [7:0] rom_d,
 
-    output chip_pool_pkg::m6800_i_t     m6800_i,
-    input  chip_pool_pkg::m6800_o_t     m6800_o,
+    output chip_pool_pkg::m680x_i_t     m6800_i,        // MC6802 / MC6808 (m6800sv MODEL "MC6808": RAM on the board)
+    input  chip_pool_pkg::m680x_o_t     m6800_o,
     output chip_pool_pkg::pia6821_i_t  pia_i,
     input  chip_pool_pkg::pia6821_o_t  pia_o,
     output chip_pool_pkg::hc55516_i_t   hc_i,
@@ -52,12 +52,23 @@ logic  [7:0] cpu_do, cpu_di;
 logic        cpu_wr;
 logic        irq;
 
-assign m6800_i.rst = reset;
-assign m6800_i.cen = cen;
-assign m6800_i.irq = irq;
-assign m6800_i.nmi = 1'b0;
-assign m6800_i.din = cpu_di;
-assign cpu_wr = m6800_o.wr;
+assign m6800_i.reset_n = ~reset;
+assign m6800_i.halt_n  = 1'b1;
+assign m6800_i.mr      = 1'b1;
+assign m6800_i.re      = 1'b1;
+assign m6800_i.irq_n   = ~irq;
+assign m6800_i.nmi_n   = 1'b1;
+assign m6800_i.irq2_n  = 1'b1;
+assign m6800_i.is3_n   = 1'b1;
+assign m6800_i.tin     = 1'b0;
+assign m6800_i.cen4    = cen;
+assign m6800_i.d       = cpu_di;
+assign m6800_i.rom_d   = 8'hFF;
+assign m6800_i.p1_in = 8'hFF;  assign m6800_i.p2_in = 8'hFF;  assign m6800_i.p3_in = 8'hFF;  assign m6800_i.p4_in = 8'hFF;
+assign m6800_i.p5_in = 8'hFF;  assign m6800_i.p6_in = 8'hFF;  assign m6800_i.p7_in = 8'hFF;
+// address / R/W / VMA held for the bus cycle (4 cen); a write counts on a valid (VMA) cycle only
+wire   vma    = m6800_o.x_cs;
+assign cpu_wr = ~m6800_o.rw & vma;
 assign a      = m6800_o.a;
 assign cpu_do = m6800_o.dout;
 
@@ -84,7 +95,7 @@ always_ff @(posedge clk) begin
 end
 
 wire rd_ram = a[15:8] == 8'h00;
-wire rd_pia = gen2 ? a[15:13] == 3'b001 : a[14:2] == 13'h0100;
+wire rd_pia = vma && (gen2 ? a[15:13] == 3'b001 : a[14:2] == 13'h0100);   // no PIA access in a VMA-low cycle
 wire rd_rom = a[15];
 wire wr_ram = cmt & (cmt_a[15:8] == 8'h00);
 wire wr_pia = cmt & (gen2 ? cmt_a[15:13] == 3'b001 : cmt_a[14:2] == 13'h0100);

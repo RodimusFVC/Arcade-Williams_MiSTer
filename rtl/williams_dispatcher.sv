@@ -106,7 +106,7 @@ always_ff @(posedge clk) begin
 end
 
 /////////////////////////////  Shared CPU / sound chip pool  /////////////////////////////
-//   m6809r_0: main MC6809E                      m6809r_1: Joust 2 BG board MC68B09E
+//   m6809_0: main MC6809E                       m6809_1: Joust 2 BG board MC68B09E
 //   m6800_0:  sound board MC6808                m6800_1:  second sound board MC6808 (Blaster, Sinistar cockpit)
 //   pia6821[0]: interface board PIA (IC1)       pia6821[1]: ROM board PIA (IC22)
 //   pia6821[2]: Speed Ball third PIA | second sound board PIA (Blaster, cockpit) | Joust 2 BG board PIA
@@ -118,51 +118,72 @@ wire cockpit = (variant == 8'd17);
 
 logic [15:0] cpu_a;
 logic  [7:0] cpu_do, cpu_di;
-logic        cpu_rw, fall_e, fall_q, cpu_rst, irq_n, firq_n;
+logic        cpu_rw, cpu_e, cpu_q, cpu_fe, cpu_rst, irq_n, firq_n;
 
-chip_pool_pkg::m6809r_i_t m6809r_0_i, m6809r_1_i;
-chip_pool_pkg::m6809r_o_t m6809r_0_o, m6809r_1_o;
-assign m6809r_0_i.reset_n = ~cpu_rst;
-assign m6809r_0_i.fall_e  = fall_e;
-assign m6809r_0_i.fall_q  = fall_q;
-assign m6809r_0_i.irq_n   = irq_n;
-assign m6809r_0_i.firq_n  = firq_n;
-assign m6809r_0_i.nmi_n   = 1'b1;
-assign m6809r_0_i.d       = cpu_di;
-assign cpu_a  = m6809r_0_o.a;
-assign cpu_do = m6809r_0_o.dout;
-assign cpu_rw = m6809r_0_o.rw;
+// m6809_0: main CPU, m6809_1: Joust 2 background sound CPU (MC6809E: E / Q levels from the boards): chips-repo m6809sv
+chip_pool_pkg::m6809_i_t m6809_0_i, m6809_1_i;
+chip_pool_pkg::m6809_o_t m6809_0_o, m6809_1_o;
+assign m6809_0_i.reset_n   = ~cpu_rst;
+assign m6809_0_i.halt_n    = 1'b1;
+assign m6809_0_i.cen4      = 1'b0;
+assign m6809_0_i.e         = cpu_e;
+assign m6809_0_i.q         = cpu_q;
+assign m6809_0_i.irq_n     = irq_n;
+assign m6809_0_i.firq_n    = firq_n;
+assign m6809_0_i.nmi_n     = 1'b1;
+assign m6809_0_i.mrdy      = 1'b1;
+assign m6809_0_i.dmabreq_n = 1'b1;
+assign m6809_0_i.tsc       = 1'b0;
+assign m6809_0_i.d         = cpu_di;
+assign cpu_a  = m6809_0_o.a;
+assign cpu_do = m6809_0_o.dout;
+assign cpu_rw = m6809_0_o.rw;
 
-mc6809is m6809r_0
-(
-    .CLK(clk), .fallE_en(m6809r_0_i.fall_e), .fallQ_en(m6809r_0_i.fall_q), .D(m6809r_0_i.d), .DOut(m6809r_0_o.dout),
-    .ADDR(m6809r_0_o.a), .RnW(m6809r_0_o.rw), .BS(), .BA(), .nIRQ(m6809r_0_i.irq_n), .nFIRQ(m6809r_0_i.firq_n),
-    .nNMI(m6809r_0_i.nmi_n), .AVMA(), .BUSY(), .LIC(m6809r_0_o.lic), .nHALT(1'b1), .nRESET(m6809r_0_i.reset_n),
-    .nDMABREQ(1'b1), .RegData()
-);
+chip_pool_pkg::m6809_i_t m6809_i [2];
+chip_pool_pkg::m6809_o_t m6809_o [2];
+assign m6809_i[0] = m6809_0_i;  assign m6809_i[1] = m6809_1_i;
+assign m6809_0_o = m6809_o[0];  assign m6809_1_o = m6809_o[1];
+genvar gc;
+generate
+    for (gc = 0; gc < 2; gc = gc + 1) begin : g_m6809
+        m6809sv #(.MODEL("MC6809E")) m6809
+        (
+            .clk(clk), .cen4(1'b0), .e_in(m6809_i[gc].e), .q_in(m6809_i[gc].q), .reset_n(m6809_i[gc].reset_n),
+            .halt_n(m6809_i[gc].halt_n), .nmi_n(m6809_i[gc].nmi_n), .firq_n(m6809_i[gc].firq_n), .irq_n(m6809_i[gc].irq_n),
+            .mrdy(1'b1), .dmabreq_n(1'b1), .tsc(1'b0), .d(m6809_i[gc].d),
+            .a(m6809_o[gc].a), .dout(m6809_o[gc].dout), .rw(m6809_o[gc].rw), .ba(m6809_o[gc].ba), .bs(m6809_o[gc].bs),
+            .e(m6809_o[gc].e), .q(m6809_o[gc].q), .lic(m6809_o[gc].lic), .avma(m6809_o[gc].avma),
+            .busy(m6809_o[gc].busy), .drive(m6809_o[gc].drive)
+        );
+    end
+endgenerate
 
-mc6809is m6809r_1
-(
-    .CLK(clk), .fallE_en(m6809r_1_i.fall_e), .fallQ_en(m6809r_1_i.fall_q), .D(m6809r_1_i.d), .DOut(m6809r_1_o.dout),
-    .ADDR(m6809r_1_o.a), .RnW(m6809r_1_o.rw), .BS(), .BA(), .nIRQ(m6809r_1_i.irq_n), .nFIRQ(m6809r_1_i.firq_n),
-    .nNMI(m6809r_1_i.nmi_n), .AVMA(), .BUSY(), .LIC(m6809r_1_o.lic), .nHALT(1'b1), .nRESET(m6809r_1_i.reset_n),
-    .nDMABREQ(1'b1), .RegData()
-);
-
-chip_pool_pkg::m6800_i_t m6800_0_i, m6800_1_i;
-chip_pool_pkg::m6800_o_t m6800_0_o, m6800_1_o;
-jt680x m6800_0
-(
-    .rst(m6800_0_i.rst), .clk(clk), .cen(m6800_0_i.cen), .wr(m6800_0_o.wr), .addr(m6800_0_o.a), .din(m6800_0_i.din),
-    .dout(m6800_0_o.dout), .ext_halt(1'b0), .ba(), .irq(m6800_0_i.irq), .nmi(m6800_0_i.nmi),
-    .irq_icf(1'b0), .irq_ocf(1'b0), .irq_tof(1'b0), .irq_sci(1'b0), .irq_cmf(1'b0), .irq2(1'b0)
-);
-jt680x m6800_1
-(
-    .rst(m6800_1_i.rst), .clk(clk), .cen(m6800_1_i.cen), .wr(m6800_1_o.wr), .addr(m6800_1_o.a), .din(m6800_1_i.din),
-    .dout(m6800_1_o.dout), .ext_halt(1'b0), .ba(), .irq(m6800_1_i.irq), .nmi(m6800_1_i.nmi),
-    .irq_icf(1'b0), .irq_ocf(1'b0), .irq_tof(1'b0), .irq_sci(1'b0), .irq_cmf(1'b0), .irq2(1'b0)
-);
+// m6800_0 / _1: sound CPUs (MC6802 / MC6808; the board supplies the 128 B RAM, so MODEL "MC6808"): chips-repo m6800sv
+chip_pool_pkg::m680x_i_t m6800_0_i, m6800_1_i;
+chip_pool_pkg::m680x_o_t m6800_0_o, m6800_1_o;
+chip_pool_pkg::m680x_i_t m6800_i [2];
+chip_pool_pkg::m680x_o_t m6800_o [2];
+assign m6800_i[0] = m6800_0_i;  assign m6800_i[1] = m6800_1_i;
+assign m6800_0_o = m6800_o[0];  assign m6800_1_o = m6800_o[1];
+generate
+    for (gc = 0; gc < 2; gc = gc + 1) begin : g_m6800
+        m6800sv #(.MODEL("MC6808")) m6800
+        (
+            .clk(clk), .cen4(m6800_i[gc].cen4), .reset_n(m6800_i[gc].reset_n), .halt_n(m6800_i[gc].halt_n),
+            .mr(m6800_i[gc].mr), .re(m6800_i[gc].re), .irq_n(m6800_i[gc].irq_n), .nmi_n(m6800_i[gc].nmi_n),
+            .d(m6800_i[gc].d), .a(m6800_o[gc].a), .dout(m6800_o[gc].dout), .rw(m6800_o[gc].rw), .vma(m6800_o[gc].vma),
+            .ba(m6800_o[gc].ba), .e(m6800_o[gc].e), .q(m6800_o[gc].q), .x_cs(m6800_o[gc].x_cs), .rom_a(), .rom_d(8'hFF),
+            .p1_in(8'hFF), .p2_in(5'h1F), .p3_in(8'hFF), .p4_in(8'hFF), .is3_n(1'b1), .p1_out(), .p1_ddr(), .p2_out(),
+            .p2_ddr(), .p3_out(), .p3_ddr(), .p4_out(), .p4_ddr(), .os3_n(), .mode()
+        );
+        assign m6800_o[gc].os3_n = 1'b1;  assign m6800_o[gc].rom_a = '0;
+        assign m6800_o[gc].p1_out = 8'h00;  assign m6800_o[gc].p2_out = 8'h00;  assign m6800_o[gc].p3_out = 8'h00;
+        assign m6800_o[gc].p4_out = 8'h00;  assign m6800_o[gc].p5_out = 8'h00;  assign m6800_o[gc].p6_out = 8'h00;
+        assign m6800_o[gc].p7_out = 8'h00;  assign m6800_o[gc].p1_ddr = 8'h00;  assign m6800_o[gc].p2_ddr = 8'h00;
+        assign m6800_o[gc].p3_ddr = 8'h00;  assign m6800_o[gc].p4_ddr = 8'h00;  assign m6800_o[gc].p5_ddr = 8'h00;
+        assign m6800_o[gc].p6_ddr = 8'h00;  assign m6800_o[gc].p7_ddr = 8'h00;
+    end
+endgenerate
 
 chip_pool_pkg::pia6821_i_t [2:0] m_pia_i;
 chip_pool_pkg::pia6821_o_t [2:0] m_pia_o;
@@ -285,7 +306,7 @@ wire        gen2 = (variant >= 8'd12 && variant <= 8'd14) || joust2;
 williams1_main main_b
 (
     .clk(clk), .reset(reset), .pause(pause), .variant(variant), .no_wd_flag(no_wd),
-    .fall_e(fall_e), .fall_q(fall_q), .cpu_rst(cpu_rst), .irq_n(irq_n), .firq_n(firq_n),
+    .cpu_e(cpu_e), .cpu_q(cpu_q), .cpu_fe(cpu_fe), .cpu_rst(cpu_rst), .irq_n(irq_n), .firq_n(firq_n),
     .cpu_di(cpu_di), .cpu_a(cpu_a), .cpu_do(cpu_do), .cpu_rw(cpu_rw),
     .rom_a(rom_a), .rom_d(rom_d), .pc(pc), .tile_a(tile_a), .tile_d(pool_qa), .bg_strobe(bg_strobe),
     .nv_addr(nv_addr), .nv_din(nv_din), .nv_we(nv_we), .nv_dout(nv_dout),
@@ -336,7 +357,7 @@ williams_bg bg_b
     .rom_sel(bg_sel), .rom_a(bg_a), .rom_d(snd2_d),
     .cvsd_clk(bg_cvsd_clk), .cvsd_digit(bg_cvsd_digit),
     .audio(bg_out),
-    .m6809r_i(m6809r_1_i), .m6809r_o(m6809r_1_o), .pia_i(bg_pia_i), .pia_o(bg_pia_o), .ym2151_i(ym2151_0_i), .ym2151_o(ym2151_0_o), .pr_i(bg_pr_i), .pr_o(bg_pr_o)
+    .m6809_i(m6809_1_i), .m6809_o(m6809_1_o), .pia_i(bg_pia_i), .pia_o(bg_pia_o), .ym2151_i(ym2151_0_i), .ym2151_o(ym2151_0_o), .pr_i(bg_pr_i), .pr_o(bg_pr_o)
 );
 
 wire signed [17:0] j2_mix = $signed({{2{snd_l[15]}}, snd_l}) + $signed({{2{bg_out[15]}}, bg_out}) +
@@ -348,6 +369,6 @@ assign audio_r = (blaster | cockpit) ? snd_r : audio;
 
 assign cpu_wa = cpu_a;
 assign cpu_wd = cpu_do;
-assign cpu_we = fall_e & ~cpu_rw & ~cpu_rst;
+assign cpu_we = cpu_fe & ~cpu_rw & ~cpu_rst;
 
 endmodule

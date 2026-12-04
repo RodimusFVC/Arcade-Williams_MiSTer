@@ -9,8 +9,9 @@ module williams1_main
     input  logic  [7:0] variant,
     input  logic        no_wd_flag,
 
-    output logic        fall_e,
-    output logic        fall_q,
+    output logic        cpu_e,          // MC6809E E / Q levels (pool m6809_0)
+    output logic        cpu_q,
+    output logic        cpu_fe,         // the E fall (bus cycle end) strobe
     output logic        cpu_rst,
     output logic        irq_n,
     output logic        firq_n,
@@ -79,8 +80,22 @@ wire pause_x = pause | (|pause_d);
 
 logic sc_busy;
 wire  e_run = ~pause_x | cpu_rst;
-assign fall_q = (ph == 6'd35) & e_run & ~sc_busy;
-assign fall_e = (ph == 6'd47) & e_run & ~sc_busy;
+wire   fall_q = (ph == 6'd35) & e_run & ~sc_busy;
+wire   fall_e = (ph == 6'd47) & e_run & ~sc_busy;
+// MC6809E E / Q levels: each falls on its pulse above; Q rises 12 clk and E 24 clk after the E fall (a withheld fall
+// = the level held = a stretched cycle: pause, blitter)
+logic [5:0] eq_ph = 6'd63;
+logic       e_r = 1'b0, q_r = 1'b0;
+wire        e_lv = fall_e ? 1'b0 : (eq_ph == 6'd23) ? 1'b1 : e_r;
+wire        q_lv = fall_q ? 1'b0 : (eq_ph == 6'd11) ? 1'b1 : q_r;
+always_ff @(posedge clk) begin
+    e_r <= e_lv;  q_r <= q_lv;
+    if (fall_e)               eq_ph <= 6'd0;
+    else if (eq_ph != 6'd63)  eq_ph <= eq_ph + 6'd1;
+end
+assign cpu_e = e_lv;
+assign cpu_fe = fall_e;
+assign cpu_q = q_lv;
 wire   pia_e  = (ph == 6'd47) & e_run;
 assign ce_pix = (ph[2:0] == 3'd7);
 assign pc     = ph[2:0];

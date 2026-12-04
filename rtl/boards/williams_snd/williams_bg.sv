@@ -21,8 +21,8 @@ module williams_bg
 
     output logic signed [15:0] audio,
 
-    output chip_pool_pkg::m6809r_i_t    m6809r_i,
-    input  chip_pool_pkg::m6809r_o_t    m6809r_o,
+    output chip_pool_pkg::m6809_i_t     m6809_i,
+    input  chip_pool_pkg::m6809_o_t     m6809_o,
     output chip_pool_pkg::pia6821_i_t  pia_i,
     input  chip_pool_pkg::pia6821_o_t  pia_o,
     output chip_pool_pkg::ym2151_i_t    ym2151_i,
@@ -35,6 +35,17 @@ logic [4:0] ph = 5'd0;
 always_ff @(posedge clk) if (!pause) ph <= (ph == 5'd23) ? 5'd0 : ph + 5'd1;
 wire fall_q = !pause && ph == 5'd17;
 wire fall_e = !pause && ph == 5'd23;
+// MC6809E E / Q levels: each falls on its pulse above; Q rises 6 clk and E 12 clk after the E fall (a withheld fall
+// = the level held = a stretched cycle: pause, blitter)
+logic [5:0] eq_ph = 6'd63;
+logic       e_r = 1'b0, q_r = 1'b0;
+wire        e_lv = fall_e ? 1'b0 : (eq_ph == 6'd11) ? 1'b1 : e_r;
+wire        q_lv = fall_q ? 1'b0 : (eq_ph == 6'd5) ? 1'b1 : q_r;
+always_ff @(posedge clk) begin
+    e_r <= e_lv;  q_r <= q_lv;
+    if (fall_e)               eq_ph <= 6'd0;
+    else if (eq_ph != 6'd63)  eq_ph <= eq_ph + 6'd1;
+end
 
 logic rq_d = 1'b1;
 logic [5:0] rq_cnt = 6'd0;
@@ -51,16 +62,21 @@ logic  [7:0] cpu_do, cpu_di;
 logic        rnw;
 logic        irqa, irqb;
 
-assign m6809r_i.reset_n = ~cpu_rst;
-assign m6809r_i.fall_e  = fall_e;
-assign m6809r_i.fall_q  = fall_q;
-assign m6809r_i.irq_n   = 1'b1;
-assign m6809r_i.firq_n  = ~irqa;
-assign m6809r_i.nmi_n   = ~irqb;
-assign m6809r_i.d       = cpu_di;
-assign a      = m6809r_o.a;
-assign cpu_do = m6809r_o.dout;
-assign rnw    = m6809r_o.rw;
+assign m6809_i.reset_n = ~cpu_rst;
+assign m6809_i.halt_n  = 1'b1;
+assign m6809_i.cen4    = 1'b0;
+assign m6809_i.e       = e_lv;
+assign m6809_i.q       = q_lv;
+assign m6809_i.mrdy    = 1'b1;
+assign m6809_i.dmabreq_n = 1'b1;
+assign m6809_i.tsc     = 1'b0;
+assign m6809_i.irq_n   = 1'b1;
+assign m6809_i.firq_n  = ~irqa;
+assign m6809_i.nmi_n   = ~irqb;
+assign m6809_i.d       = cpu_di;
+assign a      = m6809_o.a;
+assign cpu_do = m6809_o.dout;
+assign rnw    = m6809_o.rw;
 
 wire wr     = fall_e & ~rnw & ~cpu_rst;
 wire cs_ram = a[15:13] == 3'b000;
