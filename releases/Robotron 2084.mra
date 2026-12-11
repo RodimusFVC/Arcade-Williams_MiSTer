@@ -27,23 +27,6 @@
     <num_buttons>4</num_buttons>
     <buttons names="Fire Up,Fire Down,Fire Left,Fire Right,Coin,Start,-,Pause,-,-,Advance,Auto Up,HS Reset" default="X,B,Y,A,Select,Start,L"/>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="robotron.zip">
-        <part crc="66c7d3ef" name="2084_rom_1b_3005-13.e4"/>
-        <part crc="5bc6c614" name="2084_rom_2b_3005-14.c4"/>
-        <part crc="e99a82be" name="2084_rom_3b_3005-15.a4"/>
-        <part crc="afb1c561" name="2084_rom_4b_3005-16.e5"/>
-        <part crc="62691e77" name="2084_rom_5b_3005-17.c5"/>
-        <part crc="bd2c853d" name="2084_rom_6b_3005-18.a5"/>
-        <part crc="49ac400c" name="2084_rom_7b_3005-19.e6"/>
-        <part crc="3a96e88c" name="2084_rom_8b_3005-20.c6"/>
-        <part crc="b124367b" name="2084_rom_9b_3005-21.a6"/>
-        <part crc="13797024" name="2084_rom_10b_3005-22.a7"/>
-        <part crc="7e3c1b87" name="2084_rom_11b_3005-23.c7"/>
-        <part crc="645d543e" name="2084_rom_12b_3005-24.e7"/>
-        <part crc="c56c1d28" name="video_sound_rom_3_std_767.ic12"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -62,8 +45,26 @@
         </part>
     </rom>
 
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="robotron.zip">
+        <part crc="66c7d3ef" name="2084_rom_1b_3005-13.e4"/>
+        <part crc="5bc6c614" name="2084_rom_2b_3005-14.c4"/>
+        <part crc="e99a82be" name="2084_rom_3b_3005-15.a4"/>
+        <part crc="afb1c561" name="2084_rom_4b_3005-16.e5"/>
+        <part crc="62691e77" name="2084_rom_5b_3005-17.c5"/>
+        <part crc="bd2c853d" name="2084_rom_6b_3005-18.a5"/>
+        <part crc="49ac400c" name="2084_rom_7b_3005-19.e6"/>
+        <part crc="3a96e88c" name="2084_rom_8b_3005-20.c6"/>
+        <part crc="b124367b" name="2084_rom_9b_3005-21.a6"/>
+        <part crc="13797024" name="2084_rom_10b_3005-22.a7"/>
+        <part crc="7e3c1b87" name="2084_rom_11b_3005-23.c7"/>
+        <part crc="645d543e" name="2084_rom_12b_3005-24.e7"/>
+        <part crc="c56c1d28" name="video_sound_rom_3_std_767.ic12"/>
+    </rom>
+
     <!-- Index 4: NVRAM -->
-    <nvram index="4" size="1024"/>
+    <rom index="4"></rom>
+    <nvram index="4" size="1024"></nvram>
 
     <remark>Robotron: 2084 (Williams)</remark>
     <mratimestamp>20261018000000</mratimestamp>

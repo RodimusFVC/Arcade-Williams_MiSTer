@@ -27,26 +27,6 @@
     <num_buttons>2</num_buttons>
     <buttons names="Fire,Sinibomb,-,-,Coin,Start 1P,Start 2P,Pause,-,-,Advance,Auto Up,HS Reset" default="A,B,Select,Start,R,L"/>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="sinistar.zip">
-        <part crc="f6f3a22c" name="sinistar_rom_1-b_16-3004-38.1d"/>
-        <part crc="cab3185c" name="sinistar_rom_2-b_16-3004-39.1c"/>
-        <part crc="1ce1b3cc" name="sinistar_rom_3-b_16-3004-40.1a"/>
-        <part crc="6da632ba" name="sinistar_rom_4-b_16-3004-41.2d"/>
-        <part crc="b662e8fc" name="sinistar_rom_5-b_16-3004-42.2c"/>
-        <part crc="2306183d" name="sinistar_rom_6-b_16-3004-43.2a"/>
-        <part crc="e5dd918e" name="sinistar_rom_7-b_16-3004-44.3d"/>
-        <part crc="d7ecee45" name="sinistar_rom_8-b_16-3004-45.3c"/>
-        <part crc="50cb63ad" name="sinistar_rom_9-b_16-3004-46.3a"/>
-        <part crc="3d670417" name="sinistar_rom_10-b_16-3004-47.4c"/>
-        <part crc="792c8b00" name="sinistar_rom_11-b_16-3004-48.4a"/>
-        <part crc="e1019568" name="3004_speech_ic7_r1_16-3004-52.ic7"/>
-        <part crc="cf3b5ffd" name="3004_speech_ic5_r1_16-3004-50.ic5"/>
-        <part crc="ff8d2645" name="3004_speech_ic6_r1_16-3004-51.ic6"/>
-        <part crc="4b56a626" name="3004_speech_ic4_r1_16-3004-49.ic4"/>
-        <part crc="b82f4ddb" name="video_sound_rom_9_std.808.ic12"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -65,8 +45,29 @@
         </part>
     </rom>
 
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="sinistar2.zip|sinistar.zip">
+        <part crc="f6f3a22c" name="sinistar_rom_1-b_16-3004-38.1d"/>
+        <part crc="cab3185c" name="sinistar_rom_2-b_16-3004-39.1c"/>
+        <part crc="1ce1b3cc" name="sinistar_rom_3-b_16-3004-40.1a"/>
+        <part crc="6da632ba" name="sinistar_rom_4-b_16-3004-41.2d"/>
+        <part crc="b662e8fc" name="sinistar_rom_5-b_16-3004-42.2c"/>
+        <part crc="2306183d" name="sinistar_rom_6-b_16-3004-43.2a"/>
+        <part crc="e5dd918e" name="sinistar_rom_7-b_16-3004-44.3d"/>
+        <part crc="d7ecee45" name="sinistar_rom_8-b_16-3004-45.3c"/>
+        <part crc="50cb63ad" name="sinistar_rom_9-b_16-3004-46.3a"/>
+        <part crc="3d670417" name="sinistar_rom_10-b_16-3004-47.4c"/>
+        <part crc="792c8b00" name="sinistar_rom_11-b_16-3004-48.4a"/>
+        <part crc="e1019568" name="3004_speech_ic7_r1_16-3004-52.ic7"/>
+        <part crc="cf3b5ffd" name="3004_speech_ic5_r1_16-3004-50.ic5"/>
+        <part crc="ff8d2645" name="3004_speech_ic6_r1_16-3004-51.ic6"/>
+        <part crc="4b56a626" name="3004_speech_ic4_r1_16-3004-49.ic4"/>
+        <part crc="b82f4ddb" name="video_sound_rom_9_std.808.ic12"/>
+    </rom>
+
     <!-- Index 4: NVRAM -->
-    <nvram index="4" size="1024"/>
+    <rom index="4"></rom>
+    <nvram index="4" size="1024"></nvram>
 
     <remark>Sinistar (Revision 2, Upright) (Williams)</remark>
     <mratimestamp>20261018000000</mratimestamp>

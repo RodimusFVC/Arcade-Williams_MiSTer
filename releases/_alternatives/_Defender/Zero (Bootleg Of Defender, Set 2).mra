@@ -27,19 +27,6 @@
     <num_buttons>5</num_buttons>
     <buttons names="Thrust,Fire,Smart Bomb,Hyperspace,Coin,Start,-,Pause,Reverse,-,Advance,Auto Up,HS Reset" default="A,B,X,Y,Select,Start,L,R"/>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="defender.zip">
-        <part crc="7ca35cfd" name="21.4c"/>
-        <part crc="7473955b" name="20m5.3b"/>
-        <part crc="f2bef850" name="to19.1b"/>
-        <part crc="7e4afe43" name="18m5.4b"/>
-        <part crc="9323eee5" name="15me.1a"/>
-        <part crc="a79213b2" name="to16.3a"/>
-        <part crc="16a3c0dd" name="17m5.4a"/>
-        <part repeat="0x800">00</part>
-        <part crc="cb79ae42" name="to4.6b"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -58,8 +45,22 @@
         </part>
     </rom>
 
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="zero2.zip|defender.zip">
+        <part crc="7ca35cfd" name="21.4c"/>
+        <part crc="7473955b" name="20m5.3b"/>
+        <part crc="f2bef850" name="to19.1b"/>
+        <part crc="7e4afe43" name="18m5.4b"/>
+        <part crc="9323eee5" name="15me.1a"/>
+        <part crc="a79213b2" name="to16.3a"/>
+        <part crc="16a3c0dd" name="17m5.4a"/>
+        <part repeat="0x800">00</part>
+        <part crc="cb79ae42" name="to4.6b"/>
+    </rom>
+
     <!-- Index 4: NVRAM -->
-    <nvram index="4" size="256"/>
+    <rom index="4"></rom>
+    <nvram index="4" size="256"></nvram>
 
     <remark>Zero (Bootleg Of Defender, Set 2) (bootleg (Amtec))</remark>
     <mratimestamp>20261018000000</mratimestamp>

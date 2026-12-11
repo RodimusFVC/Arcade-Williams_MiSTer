@@ -27,24 +27,6 @@
     <num_buttons>5</num_buttons>
     <buttons names="Thrust,Fire,Smart Bomb,Hyperspace,Coin,Start,-,Pause,Reverse,-,Advance,Auto Up,HS Reset" default="A,B,X,Y,Select,Start,L,R"/>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="defender.zip">
-        <part crc="6870e8a5" name="defend.9"/>
-        <part crc="f1f88938" name="defend.12"/>
-        <part crc="b649e306" name="defend.8"/>
-        <part crc="9deaf6d9" name="defend.11"/>
-        <part crc="339e092e" name="defend.7"/>
-        <part crc="a543b167" name="defend.10"/>
-        <part crc="65f4efd1" name="defend.6"/>
-        <part repeat="0x800">00</part>
-        <part crc="c3e52d7e" name="defend.1"/>
-        <part crc="9a72348b" name="defend.4"/>
-        <part crc="89b75984" name="defend.2"/>
-        <part crc="94f51e9b" name="defend.3"/>
-        <part repeat="0x800">00</part>
-        <part crc="fefd5b48" name="video_sound_rom_1.ic12"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -63,8 +45,27 @@
         </part>
     </rom>
 
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="defender.zip">
+        <part crc="6870e8a5" name="defend.9"/>
+        <part crc="f1f88938" name="defend.12"/>
+        <part crc="b649e306" name="defend.8"/>
+        <part crc="9deaf6d9" name="defend.11"/>
+        <part crc="339e092e" name="defend.7"/>
+        <part crc="a543b167" name="defend.10"/>
+        <part crc="65f4efd1" name="defend.6"/>
+        <part repeat="0x800">00</part>
+        <part crc="c3e52d7e" name="defend.1"/>
+        <part crc="9a72348b" name="defend.4"/>
+        <part crc="89b75984" name="defend.2"/>
+        <part crc="94f51e9b" name="defend.3"/>
+        <part repeat="0x800">00</part>
+        <part crc="fefd5b48" name="video_sound_rom_1.ic12"/>
+    </rom>
+
     <!-- Index 4: NVRAM -->
-    <nvram index="4" size="256"/>
+    <rom index="4"></rom>
+    <nvram index="4" size="256"></nvram>
 
     <remark>Defender (Red Label) (Williams)</remark>
     <mratimestamp>20261017000000</mratimestamp>

@@ -27,23 +27,6 @@
     <num_buttons>0</num_buttons>
     <buttons names="-,-,-,-,Coin,Start,-,Pause,-,-,Advance,Auto Up,HS Reset" default="Select,Start,L"/>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="lottofun.zip">
-        <part crc="5e9af236" name="vl4e.dat"/>
-        <part crc="4b134ae2" name="vl4c.dat"/>
-        <part crc="b2f1f95a" name="vl4a.dat"/>
-        <part crc="c8681c55" name="vl5e.dat"/>
-        <part crc="eb9351e0" name="vl5c.dat"/>
-        <part crc="534f2fa1" name="vl5a.dat"/>
-        <part crc="befac592" name="vl6e.dat"/>
-        <part crc="a73d7f13" name="vl6c.dat"/>
-        <part crc="5730a43d" name="vl6a.dat"/>
-        <part crc="fb2aec2c" name="vl7a.dat"/>
-        <part crc="9a496519" name="vl7c.dat"/>
-        <part crc="032cab4b" name="vl7e.dat"/>
-        <part crc="214b8a04" name="vl2532.snd"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -62,8 +45,26 @@
         </part>
     </rom>
 
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="lottofun.zip">
+        <part crc="5e9af236" name="vl4e.dat"/>
+        <part crc="4b134ae2" name="vl4c.dat"/>
+        <part crc="b2f1f95a" name="vl4a.dat"/>
+        <part crc="c8681c55" name="vl5e.dat"/>
+        <part crc="eb9351e0" name="vl5c.dat"/>
+        <part crc="534f2fa1" name="vl5a.dat"/>
+        <part crc="befac592" name="vl6e.dat"/>
+        <part crc="a73d7f13" name="vl6c.dat"/>
+        <part crc="5730a43d" name="vl6a.dat"/>
+        <part crc="fb2aec2c" name="vl7a.dat"/>
+        <part crc="9a496519" name="vl7c.dat"/>
+        <part crc="032cab4b" name="vl7e.dat"/>
+        <part crc="214b8a04" name="vl2532.snd"/>
+    </rom>
+
     <!-- Index 4: NVRAM -->
-    <nvram index="4" size="1024"/>
+    <rom index="4"></rom>
+    <nvram index="4" size="1024"></nvram>
 
     <remark>Lotto Fun (HAR Management)</remark>
     <mratimestamp>20261018000000</mratimestamp>

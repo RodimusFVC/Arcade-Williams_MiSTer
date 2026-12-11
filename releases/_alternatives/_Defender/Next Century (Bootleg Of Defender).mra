@@ -27,19 +27,6 @@
     <num_buttons>5</num_buttons>
     <buttons names="Thrust,Fire,Smart Bomb,Hyperspace,Coin,Start,-,Pause,Reverse,-,Advance,Auto Up,HS Reset" default="A,B,X,Y,Select,Start,L,R"/>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="defender.zip">
-        <part crc="78b33590" name="nextcentury_2732.ic30"/>
-        <part crc="23bddfaf" name="nextcentury_2732.ic31"/>
-        <part crc="03721aa7" name="nextcentury_2732.ic32"/>
-        <part crc="e4a27e2f" name="nextcentury_2732.ic33"/>
-        <part crc="68effc1d" name="nextcentury_2732.ic29"/>
-        <part crc="1126adc9" name="nextcentury_2732.ic28"/>
-        <part crc="7340209d" name="nextcentury_2732.ic27"/>
-        <part repeat="0x800">00</part>
-        <part crc="4c2236cc" name="nextcentury_2732.ic24" offset="0x0" length="0x800"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -58,8 +45,22 @@
         </part>
     </rom>
 
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="nextcent.zip|defender.zip">
+        <part crc="78b33590" name="nextcentury_2732.ic30"/>
+        <part crc="23bddfaf" name="nextcentury_2732.ic31"/>
+        <part crc="03721aa7" name="nextcentury_2732.ic32"/>
+        <part crc="e4a27e2f" name="nextcentury_2732.ic33"/>
+        <part crc="68effc1d" name="nextcentury_2732.ic29"/>
+        <part crc="1126adc9" name="nextcentury_2732.ic28"/>
+        <part crc="7340209d" name="nextcentury_2732.ic27"/>
+        <part repeat="0x800">00</part>
+        <part crc="4c2236cc" name="nextcentury_2732.ic24" offset="0x0" length="0x800"/>
+    </rom>
+
     <!-- Index 4: NVRAM -->
-    <nvram index="4" size="256"/>
+    <rom index="4"></rom>
+    <nvram index="4" size="256"></nvram>
 
     <remark>Next Century (Bootleg Of Defender) (bootleg (Petaco))</remark>
     <mratimestamp>20261018000000</mratimestamp>

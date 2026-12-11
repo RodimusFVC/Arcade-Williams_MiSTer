@@ -27,24 +27,6 @@
     <num_buttons>6</num_buttons>
     <buttons names="Thrust,Fire,Smart Bomb,Hyperspace,Coin,Start,-,Pause,Reverse,Inviso,Advance,Auto Up,HS Reset" default="A,B,X,Y,Select,Start,,R,L"/>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="stargate.zip">
-        <part crc="88824d18" name="stargate_rom_1-a_3002-1.e4"/>
-        <part crc="afc614c5" name="stargate_rom_2-a_3002-2.c4"/>
-        <part crc="15077a9d" name="stargate_rom_3-a_3002-3.a4"/>
-        <part crc="a8b4bf0f" name="stargate_rom_4-a_3002-4.e5"/>
-        <part crc="2d306074" name="stargate_rom_5-a_3002-5.c5"/>
-        <part crc="53598dde" name="stargate_rom_6-a_3002-6.a5"/>
-        <part crc="23606060" name="stargate_rom_7-a_3002-7.e6"/>
-        <part crc="4ec490c7" name="stargate_rom_8-a_3002-8.c6"/>
-        <part crc="88187b64" name="stargate_rom_9-a_3002-9.a6"/>
-        <part crc="60b07ff7" name="stargate_rom_10-a_3002-10.a7"/>
-        <part crc="7d2c5daf" name="stargate_rom_11-a_3002-11.c7"/>
-        <part crc="a0396670" name="stargate_rom_12-a_3002-12.e7"/>
-        <part repeat="0x800">00</part>
-        <part crc="2fcf6c4d" name="video_sound_rom_2_std_744.ic12"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -63,8 +45,27 @@
         </part>
     </rom>
 
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="stargate.zip">
+        <part crc="88824d18" name="stargate_rom_1-a_3002-1.e4"/>
+        <part crc="afc614c5" name="stargate_rom_2-a_3002-2.c4"/>
+        <part crc="15077a9d" name="stargate_rom_3-a_3002-3.a4"/>
+        <part crc="a8b4bf0f" name="stargate_rom_4-a_3002-4.e5"/>
+        <part crc="2d306074" name="stargate_rom_5-a_3002-5.c5"/>
+        <part crc="53598dde" name="stargate_rom_6-a_3002-6.a5"/>
+        <part crc="23606060" name="stargate_rom_7-a_3002-7.e6"/>
+        <part crc="4ec490c7" name="stargate_rom_8-a_3002-8.c6"/>
+        <part crc="88187b64" name="stargate_rom_9-a_3002-9.a6"/>
+        <part crc="60b07ff7" name="stargate_rom_10-a_3002-10.a7"/>
+        <part crc="7d2c5daf" name="stargate_rom_11-a_3002-11.c7"/>
+        <part crc="a0396670" name="stargate_rom_12-a_3002-12.e7"/>
+        <part repeat="0x800">00</part>
+        <part crc="2fcf6c4d" name="video_sound_rom_2_std_744.ic12"/>
+    </rom>
+
     <!-- Index 4: NVRAM -->
-    <nvram index="4" size="1024"/>
+    <rom index="4"></rom>
+    <nvram index="4" size="1024"></nvram>
 
     <remark>Stargate (Williams)</remark>
     <mratimestamp>20261018000000</mratimestamp>

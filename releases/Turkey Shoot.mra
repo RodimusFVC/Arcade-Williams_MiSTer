@@ -27,35 +27,6 @@
     <num_buttons>3</num_buttons>
     <buttons names="Fire,Grenade,Gobble,-,Coin,Start 1P,Start 2P,Pause,-,-,Advance,Auto Up,HS Reset" default="A,B,X,Select,Start,R,L"/>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="tshoot.zip">
-        <part crc="60d5fab8" name="rom11.ic18"/>
-        <part crc="a4dd4a0e" name="rom9.ic16"/>
-        <part crc="f25505e6" name="rom7.ic14"/>
-        <part crc="94a7c0ed" name="rom5.ic12"/>
-        <part crc="b02d1ccd" name="rom17.ic26"/>
-        <part crc="11709935" name="rom15.ic24"/>
-        <part repeat="0x1000">00</part>
-        <part repeat="0x1000">00</part>
-        <part repeat="0x1000">00</part>
-        <part repeat="0x1000">00</part>
-        <part crc="0f32bad8" name="rom10.ic17"/>
-        <part crc="e9b6cbf7" name="rom8.ic15"/>
-        <part crc="a49f617f" name="rom6.ic13"/>
-        <part crc="b026dc00" name="rom4.ic11"/>
-        <part crc="69ce38f8" name="rom16.ic25"/>
-        <part crc="769a4ae5" name="rom14.ic23"/>
-        <part crc="ec016c9b" name="rom13.ic21"/>
-        <part crc="98ae7afa" name="rom12.ic19"/>
-        <part crc="c6e1d253" name="rom20.ic57"/>
-        <part crc="9874e90f" name="rom21.ic58"/>
-        <part crc="b9ce4d2a" name="rom19.ic41"/>
-        <part crc="011a94a7" name="rom1.ic8"/>
-        <part crc="effc33f1" name="rom18.ic55"/>
-        <part crc="fd982687" name="rom2.ic9"/>
-        <part crc="9617054d" name="rom3.ic10"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -74,8 +45,35 @@
         </part>
     </rom>
 
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="tshoot.zip">
+        <part crc="60d5fab8" name="rom11.ic18"/>
+        <part crc="a4dd4a0e" name="rom9.ic16"/>
+        <part crc="f25505e6" name="rom7.ic14"/>
+        <part crc="94a7c0ed" name="rom5.ic12"/>
+        <part crc="b02d1ccd" name="rom17.ic26"/>
+        <part crc="11709935" name="rom15.ic24"/>
+        <part repeat="0x4000">00</part>
+        <part crc="0f32bad8" name="rom10.ic17"/>
+        <part crc="e9b6cbf7" name="rom8.ic15"/>
+        <part crc="a49f617f" name="rom6.ic13"/>
+        <part crc="b026dc00" name="rom4.ic11"/>
+        <part crc="69ce38f8" name="rom16.ic25"/>
+        <part crc="769a4ae5" name="rom14.ic23"/>
+        <part crc="ec016c9b" name="rom13.ic21"/>
+        <part crc="98ae7afa" name="rom12.ic19"/>
+        <part crc="c6e1d253" name="rom20.ic57"/>
+        <part crc="9874e90f" name="rom21.ic58"/>
+        <part crc="b9ce4d2a" name="rom19.ic41"/>
+        <part crc="011a94a7" name="rom1.ic8"/>
+        <part crc="effc33f1" name="rom18.ic55"/>
+        <part crc="fd982687" name="rom2.ic9"/>
+        <part crc="9617054d" name="rom3.ic10"/>
+    </rom>
+
     <!-- Index 4: NVRAM -->
-    <nvram index="4" size="1024"/>
+    <rom index="4"></rom>
+    <nvram index="4" size="1024"></nvram>
 
     <remark>Turkey Shoot (Williams)</remark>
     <mratimestamp>20261018000000</mratimestamp>

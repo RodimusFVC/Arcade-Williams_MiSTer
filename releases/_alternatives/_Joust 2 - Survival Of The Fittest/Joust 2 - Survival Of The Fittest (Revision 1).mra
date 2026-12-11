@@ -27,38 +27,6 @@
     <num_buttons>2</num_buttons>
     <buttons names="Flap,Transform,-,-,Coin,Start 1P,Start 2P,Pause,-,-,Advance,Auto Up,HS Reset" default="A,B,Select,Start,R,L"/>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="joust2.zip">
-        <part crc="9dc986f9" name="cpu_2732_ic18_rom11_rev1.8j"/>
-        <part crc="0c77e22f" name="cpu_2732_ic16_rom9_rev1.8h"/>
-        <part crc="fb9455ca" name="cpu_2732_ic14_rom7_rev1.6j"/>
-        <part crc="31248a0d" name="cpu_2732_ic12_rom5_rev1.6h"/>
-        <part crc="4ef5e805" name="cpu_2732_ic26_rom19_rev1.10j"/>
-        <part crc="4861f063" name="cpu_2732_ic24_rom17_rev1.10h"/>
-        <part crc="421aafa8" name="cpu_2732_ic22_rom15_rev1.9j"/>
-        <part crc="3432ff55" name="cpu_2732_ic20_rom13_rev1.9h"/>
-        <part crc="3e01b597" name="cpu_2732_ic17_rom10_rev1.8i"/>
-        <part crc="ff26fb29" name="cpu_2732_ic15_rom8_rev1.8g"/>
-        <part crc="6a8c87d7" name="cpu_2732_ic13_rom6_rev1.6i"/>
-        <part repeat="0x1000">00</part>
-        <part repeat="0x1000">00</part>
-        <part crc="47580af5" name="cpu_2732_ic25_rom18_rev1.10i"/>
-        <part crc="869b5942" name="cpu_2732_ic23_rom16_rev1.10g"/>
-        <part crc="0bbd867c" name="cpu_2732_ic21_rom14_rev1.9i"/>
-        <part crc="b9221ed1" name="cpu_2732_ic19_rom12_rev1.9g"/>
-        <part crc="572c6b01" name="vid_27128_ic57_rom20_rev1.8f"/>
-        <part crc="aa94bf05" name="vid_27128_ic58_rom21_rev1.9f"/>
-        <part crc="c41e3daa" name="vid_27128_ic41_rom22_rev1.9d"/>
-        <part crc="3af6b47d" name="snd_27256_rom23_rev1.u4"/>
-        <part crc="84517c3c" name="cpu_2764_ic8_rom1_rev1.0f"/>
-        <part crc="08b0d5bd" name="cpu_2732_ic55_rom2_rev1.4c"/>
-        <part crc="6f319644" name="cpu_2732_ic9_rom3_rev1.4d"/>
-        <part crc="027b9f0c" name="cpu_2732_ic10_rom4_rev1.4f"/>
-        <part repeat="0x7000">00</part>
-        <part crc="e7f9ed2e" name="snd_27256_rom24_rev1.u19"/>
-        <part crc="c85b29f7" name="snd_27256_rom25_rev1.u20"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -77,8 +45,40 @@
         </part>
     </rom>
 
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="joust2r1.zip|joust2.zip">
+        <part crc="9dc986f9" name="cpu_2732_ic18_rom11_rev1.8j"/>
+        <part crc="0c77e22f" name="cpu_2732_ic16_rom9_rev1.8h"/>
+        <part crc="fb9455ca" name="cpu_2732_ic14_rom7_rev1.6j"/>
+        <part crc="31248a0d" name="cpu_2732_ic12_rom5_rev1.6h"/>
+        <part crc="4ef5e805" name="cpu_2732_ic26_rom19_rev1.10j"/>
+        <part crc="4861f063" name="cpu_2732_ic24_rom17_rev1.10h"/>
+        <part crc="421aafa8" name="cpu_2732_ic22_rom15_rev1.9j"/>
+        <part crc="3432ff55" name="cpu_2732_ic20_rom13_rev1.9h"/>
+        <part crc="3e01b597" name="cpu_2732_ic17_rom10_rev1.8i"/>
+        <part crc="ff26fb29" name="cpu_2732_ic15_rom8_rev1.8g"/>
+        <part crc="6a8c87d7" name="cpu_2732_ic13_rom6_rev1.6i"/>
+        <part repeat="0x2000">00</part>
+        <part crc="47580af5" name="cpu_2732_ic25_rom18_rev1.10i"/>
+        <part crc="869b5942" name="cpu_2732_ic23_rom16_rev1.10g"/>
+        <part crc="0bbd867c" name="cpu_2732_ic21_rom14_rev1.9i"/>
+        <part crc="b9221ed1" name="cpu_2732_ic19_rom12_rev1.9g"/>
+        <part crc="572c6b01" name="vid_27128_ic57_rom20_rev1.8f"/>
+        <part crc="aa94bf05" name="vid_27128_ic58_rom21_rev1.9f"/>
+        <part crc="c41e3daa" name="vid_27128_ic41_rom22_rev1.9d"/>
+        <part crc="3af6b47d" name="snd_27256_rom23_rev1.u4"/>
+        <part crc="84517c3c" name="cpu_2764_ic8_rom1_rev1.0f"/>
+        <part crc="08b0d5bd" name="cpu_2732_ic55_rom2_rev1.4c"/>
+        <part crc="6f319644" name="cpu_2732_ic9_rom3_rev1.4d"/>
+        <part crc="027b9f0c" name="cpu_2732_ic10_rom4_rev1.4f"/>
+        <part repeat="0x7000">00</part>
+        <part crc="e7f9ed2e" name="snd_27256_rom24_rev1.u19"/>
+        <part crc="c85b29f7" name="snd_27256_rom25_rev1.u20"/>
+    </rom>
+
     <!-- Index 4: NVRAM -->
-    <nvram index="4" size="1024"/>
+    <rom index="4"></rom>
+    <nvram index="4" size="1024"></nvram>
 
     <remark>Joust 2 - Survival Of The Fittest (Revision 1) (Williams)</remark>
     <mratimestamp>20261018000000</mratimestamp>

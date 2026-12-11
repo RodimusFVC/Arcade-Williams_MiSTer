@@ -26,7 +26,6 @@
     <special_controls></special_controls>
     <num_buttons>2</num_buttons>
     <buttons names="Button 1,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,Advance,Auto Up,HS Reset" default="A,B,Select,Start,R,L"/>
-
     <switches default="60">
         <dip name="Coinage" bits="0,2" ids="A 1/1 B 1/1,A 1/1 B 1/3,A 1/2 B 1/1,A 1/2 B 1/3,A 1/3 B 1/1,A 1/3 B 1/3,A 2/1 B 1/1,A 2/1 B 1/3"/>
         <dip name="Lives" bits="3" ids="3,4"/>
@@ -34,15 +33,6 @@
         <dip name="Level Completed" bits="5,6" ids="55%,65%,75%,85%"/>
         <dip name="Unknown 2" bits="7" ids="On,Off"/>
     </switches>
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="jin.zip">
-        <part crc="6a4df97e" name="jin14.4c"/>
-        <part crc="c4b9e93f" name="jin11.6c"/>
-        <part crc="a8bc9fdd" name="jin12.7c"/>
-        <part crc="79779b85" name="jin13.6d"/>
-        <part repeat="0x800">00</part>
-        <part crc="fefd5b48" name="jin15.3f"/>
-    </rom>
 
     <!-- Index 1: Config -->
     <rom index="1">
@@ -62,8 +52,19 @@
         </part>
     </rom>
 
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="jin.zip">
+        <part crc="6a4df97e" name="jin14.4c"/>
+        <part crc="c4b9e93f" name="jin11.6c"/>
+        <part crc="a8bc9fdd" name="jin12.7c"/>
+        <part crc="79779b85" name="jin13.6d"/>
+        <part repeat="0x800">00</part>
+        <part crc="fefd5b48" name="jin15.3f"/>
+    </rom>
+
     <!-- Index 4: NVRAM -->
-    <nvram index="4" size="1024"/>
+    <rom index="4"></rom>
+    <nvram index="4" size="1024"></nvram>
 
     <remark>Jin (Falcon)</remark>
     <mratimestamp>20261018000000</mratimestamp>

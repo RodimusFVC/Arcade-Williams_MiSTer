@@ -27,19 +27,6 @@
     <num_buttons>5</num_buttons>
     <buttons names="Thrust,Fire,Smart Bomb,Hyperspace,Coin,Start,-,Pause,Reverse,-,Advance,Auto Up,HS Reset" default="A,B,X,Y,Select,Start,L,R"/>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="defender.zip">
-        <part crc="7ca35cfd" name="zero-21"/>
-        <part crc="0757967f" name="zero-20"/>
-        <part crc="f2bef850" name="zero-19"/>
-        <part crc="e99d5679" name="zero-18"/>
-        <part crc="706a24bd" name="zero-15"/>
-        <part crc="a79213b2" name="zero-16"/>
-        <part crc="25287eca" name="zero-17"/>
-        <part repeat="0x800">00</part>
-        <part crc="fefd5b48" name="video_sound_rom_1.ic12"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -58,8 +45,22 @@
         </part>
     </rom>
 
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="zero.zip|defender.zip">
+        <part crc="7ca35cfd" name="zero-21"/>
+        <part crc="0757967f" name="zero-20"/>
+        <part crc="f2bef850" name="zero-19"/>
+        <part crc="e99d5679" name="zero-18"/>
+        <part crc="706a24bd" name="zero-15"/>
+        <part crc="a79213b2" name="zero-16"/>
+        <part crc="25287eca" name="zero-17"/>
+        <part repeat="0x800">00</part>
+        <part crc="fefd5b48" name="video_sound_rom_1.ic12"/>
+    </rom>
+
     <!-- Index 4: NVRAM -->
-    <nvram index="4" size="256"/>
+    <rom index="4"></rom>
+    <nvram index="4" size="256"></nvram>
 
     <remark>Zero (Bootleg Of Defender, Set 1) (bootleg (Jeutel))</remark>
     <mratimestamp>20261018000000</mratimestamp>

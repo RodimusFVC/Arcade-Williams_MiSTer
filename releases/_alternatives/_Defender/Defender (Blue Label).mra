@@ -27,23 +27,6 @@
     <num_buttons>5</num_buttons>
     <buttons names="Thrust,Fire,Smart Bomb,Hyperspace,Coin,Start,-,Pause,Reverse,-,Advance,Auto Up,HS Reset" default="A,B,X,Y,Select,Start,L,R"/>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="defender.zip">
-        <part crc="f57caa62" name="defeng09.bin"/>
-        <part crc="33db686f" name="defeng12.bin"/>
-        <part crc="9a9eb3d2" name="defeng08.bin"/>
-        <part crc="5ca4e860" name="defeng11.bin"/>
-        <part crc="545c3326" name="defeng07.bin"/>
-        <part crc="941cf34e" name="defeng10.bin"/>
-        <part crc="3af34c05" name="defeng06.bin"/>
-        <part repeat="0x800">00</part>
-        <part crc="0ee1019d" name="wb01.bin"/>
-        <part crc="d184ab6b" name="defeng02.bin"/>
-        <part crc="a732d649" name="wb03.bin"/>
-        <part repeat="0x800">00</part>
-        <part crc="fefd5b48" name="video_sound_rom_1.ic12"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -62,8 +45,26 @@
         </part>
     </rom>
 
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="defenderb.zip|defender.zip">
+        <part crc="f57caa62" name="defeng09.bin"/>
+        <part crc="33db686f" name="defeng12.bin"/>
+        <part crc="9a9eb3d2" name="defeng08.bin"/>
+        <part crc="5ca4e860" name="defeng11.bin"/>
+        <part crc="545c3326" name="defeng07.bin"/>
+        <part crc="941cf34e" name="defeng10.bin"/>
+        <part crc="3af34c05" name="defeng06.bin"/>
+        <part repeat="0x800">00</part>
+        <part crc="0ee1019d" name="wb01.bin"/>
+        <part crc="d184ab6b" name="defeng02.bin"/>
+        <part crc="a732d649" name="wb03.bin"/>
+        <part repeat="0x800">00</part>
+        <part crc="fefd5b48" name="video_sound_rom_1.ic12"/>
+    </rom>
+
     <!-- Index 4: NVRAM -->
-    <nvram index="4" size="256"/>
+    <rom index="4"></rom>
+    <nvram index="4" size="256"></nvram>
 
     <remark>Defender (Blue Label) (Williams)</remark>
     <mratimestamp>20261018000000</mratimestamp>

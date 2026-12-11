@@ -27,23 +27,6 @@
     <num_buttons>5</num_buttons>
     <buttons names="Thrust,Fire,Smart Bomb,Hyperspace,Coin,Start,-,Pause,Reverse,-,Advance,Auto Up,HS Reset" default="A,B,X,Y,Select,Start,L,R"/>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="defender.zip">
-        <part crc="f57caa62" name="002-9.ic12"/>
-        <part crc="eb73d8a1" name="002-12.ic9"/>
-        <part crc="17f7abde" name="002-8.ic11"/>
-        <part crc="5ca4e860" name="002-11.ic8"/>
-        <part crc="545c3326" name="002-7.ic10"/>
-        <part crc="3940d731" name="002-10.ic7"/>
-        <part crc="3af34c05" name="002-6.ic6"/>
-        <part repeat="0x800">00</part>
-        <part crc="0ee1019d" name="002-1.ic1"/>
-        <part crc="d184ab6b" name="002-2.ic2"/>
-        <part crc="a732d649" name="002-3.ic3"/>
-        <part repeat="0x800">00</part>
-        <part crc="fefd5b48" name="003-13.ic12"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -62,8 +45,26 @@
         </part>
     </rom>
 
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="attackf.zip|defender.zip">
+        <part crc="f57caa62" name="002-9.ic12"/>
+        <part crc="eb73d8a1" name="002-12.ic9"/>
+        <part crc="17f7abde" name="002-8.ic11"/>
+        <part crc="5ca4e860" name="002-11.ic8"/>
+        <part crc="545c3326" name="002-7.ic10"/>
+        <part crc="3940d731" name="002-10.ic7"/>
+        <part crc="3af34c05" name="002-6.ic6"/>
+        <part repeat="0x800">00</part>
+        <part crc="0ee1019d" name="002-1.ic1"/>
+        <part crc="d184ab6b" name="002-2.ic2"/>
+        <part crc="a732d649" name="002-3.ic3"/>
+        <part repeat="0x800">00</part>
+        <part crc="fefd5b48" name="003-13.ic12"/>
+    </rom>
+
     <!-- Index 4: NVRAM -->
-    <nvram index="4" size="256"/>
+    <rom index="4"></rom>
+    <nvram index="4" size="256"></nvram>
 
     <remark>Attack (Bootleg Of Defender) (bootleg (Famaresa))</remark>
     <mratimestamp>20261018000000</mratimestamp>

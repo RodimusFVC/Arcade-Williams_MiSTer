@@ -27,23 +27,6 @@
     <num_buttons>0</num_buttons>
     <buttons names="-,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,Advance,Auto Up,HS Reset" default="Select,Start,R,L"/>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="bubbles.zip">
-        <part crc="6466a746" name="bub_prot.1b"/>
-        <part crc="cca04357" name="bub_prot.2b"/>
-        <part crc="7aaff9e5" name="bub_prot.3b"/>
-        <part crc="4e264f01" name="bub_prot.4b"/>
-        <part crc="121b0be6" name="bub_prot.5b"/>
-        <part crc="80e90b25" name="bub_prot.6b"/>
-        <part crc="e0a26ec0" name="bub_prot.7b"/>
-        <part crc="96fb19c8" name="bub_prot.8b"/>
-        <part crc="be7e1028" name="bub_prot.9b"/>
-        <part crc="89a565df" name="bub_prot.10b"/>
-        <part crc="5a0c36a7" name="bub_prot.11b"/>
-        <part crc="2bfd3438" name="bub_prot.12b"/>
-        <part crc="689ce2aa" name="video_sound_rom_5_std_771.ic12"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -62,8 +45,26 @@
         </part>
     </rom>
 
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="bubblesp.zip|bubbles.zip">
+        <part crc="6466a746" name="bub_prot.1b"/>
+        <part crc="cca04357" name="bub_prot.2b"/>
+        <part crc="7aaff9e5" name="bub_prot.3b"/>
+        <part crc="4e264f01" name="bub_prot.4b"/>
+        <part crc="121b0be6" name="bub_prot.5b"/>
+        <part crc="80e90b25" name="bub_prot.6b"/>
+        <part crc="e0a26ec0" name="bub_prot.7b"/>
+        <part crc="96fb19c8" name="bub_prot.8b"/>
+        <part crc="be7e1028" name="bub_prot.9b"/>
+        <part crc="89a565df" name="bub_prot.10b"/>
+        <part crc="5a0c36a7" name="bub_prot.11b"/>
+        <part crc="2bfd3438" name="bub_prot.12b"/>
+        <part crc="689ce2aa" name="video_sound_rom_5_std_771.ic12"/>
+    </rom>
+
     <!-- Index 4: NVRAM -->
-    <nvram index="4" size="1024"/>
+    <rom index="4"></rom>
+    <nvram index="4" size="1024"></nvram>
 
     <remark>Bubbles (Prototype) (Williams)</remark>
     <mratimestamp>20261018000000</mratimestamp>

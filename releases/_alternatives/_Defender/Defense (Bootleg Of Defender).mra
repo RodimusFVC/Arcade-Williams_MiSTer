@@ -27,23 +27,6 @@
     <num_buttons>5</num_buttons>
     <buttons names="Thrust,Fire,Smart Bomb,Hyperspace,Coin,Start,-,Pause,Reverse,-,Advance,Auto Up,HS Reset" default="A,B,X,Y,Select,Start,L,R"/>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="defender.zip">
-        <part crc="12e2bd1c" name="10.c4"/>
-        <part crc="88881cc6" name="7.d5"/>
-        <part crc="252605c9" name="9.d4"/>
-        <part crc="9deaf6d9" name="6.c6"/>
-        <part crc="339e092e" name="8.c5"/>
-        <part crc="a543b167" name="5.d6"/>
-        <part crc="65f4efd1" name="4.c7"/>
-        <part repeat="0x800">00</part>
-        <part crc="8c04602b" name="1.d9"/>
-        <part crc="89b75984" name="2.c9"/>
-        <part crc="94f51e9b" name="3.d8"/>
-        <part repeat="0x800">00</part>
-        <part crc="f122d9c9" name="12.f3.snd"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -62,8 +45,26 @@
         </part>
     </rom>
 
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="defenseb.zip|defender.zip">
+        <part crc="12e2bd1c" name="10.c4"/>
+        <part crc="88881cc6" name="7.d5"/>
+        <part crc="252605c9" name="9.d4"/>
+        <part crc="9deaf6d9" name="6.c6"/>
+        <part crc="339e092e" name="8.c5"/>
+        <part crc="a543b167" name="5.d6"/>
+        <part crc="65f4efd1" name="4.c7"/>
+        <part repeat="0x800">00</part>
+        <part crc="8c04602b" name="1.d9"/>
+        <part crc="89b75984" name="2.c9"/>
+        <part crc="94f51e9b" name="3.d8"/>
+        <part repeat="0x800">00</part>
+        <part crc="f122d9c9" name="12.f3.snd"/>
+    </rom>
+
     <!-- Index 4: NVRAM -->
-    <nvram index="4" size="256"/>
+    <rom index="4"></rom>
+    <nvram index="4" size="256"></nvram>
 
     <remark>Defense (Bootleg Of Defender) (bootleg)</remark>
     <mratimestamp>20261018000000</mratimestamp>

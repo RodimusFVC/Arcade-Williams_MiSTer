@@ -27,23 +27,6 @@
     <num_buttons>1</num_buttons>
     <buttons names="Button,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,Advance,Auto Up,HS Reset" default="A,Select,Start,R,L"/>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="spdball.zip">
-        <part crc="7f4801bb" name="speedbal.01"/>
-        <part crc="5cd5e489" name="speedbal.02"/>
-        <part crc="280e11a4" name="speedbal.03"/>
-        <part crc="3469cbbf" name="speedbal.04"/>
-        <part crc="87373c89" name="speedbal.05"/>
-        <part crc="48779a0d" name="speedbal.06"/>
-        <part crc="2e5d8db6" name="speedbal.07"/>
-        <part crc="c173cedf" name="speedbal.08"/>
-        <part crc="415f424b" name="speedbal.09"/>
-        <part crc="4a3add93" name="speedbal.10"/>
-        <part crc="1fbcfaa5" name="speedbal.11"/>
-        <part crc="f3458f41" name="speedbal.12"/>
-        <part crc="78de20e2" name="speedbal.snd"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -62,8 +45,26 @@
         </part>
     </rom>
 
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="spdball.zip">
+        <part crc="7f4801bb" name="speedbal.01"/>
+        <part crc="5cd5e489" name="speedbal.02"/>
+        <part crc="280e11a4" name="speedbal.03"/>
+        <part crc="3469cbbf" name="speedbal.04"/>
+        <part crc="87373c89" name="speedbal.05"/>
+        <part crc="48779a0d" name="speedbal.06"/>
+        <part crc="2e5d8db6" name="speedbal.07"/>
+        <part crc="c173cedf" name="speedbal.08"/>
+        <part crc="415f424b" name="speedbal.09"/>
+        <part crc="4a3add93" name="speedbal.10"/>
+        <part crc="1fbcfaa5" name="speedbal.11"/>
+        <part crc="f3458f41" name="speedbal.12"/>
+        <part crc="78de20e2" name="speedbal.snd"/>
+    </rom>
+
     <!-- Index 4: NVRAM -->
-    <nvram index="4" size="1024"/>
+    <rom index="4"></rom>
+    <nvram index="4" size="1024"></nvram>
 
     <remark>Speed Ball - Contest At Neonworld (Williams)</remark>
     <mratimestamp>20261018000000</mratimestamp>

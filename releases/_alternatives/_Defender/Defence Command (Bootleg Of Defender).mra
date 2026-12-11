@@ -27,23 +27,6 @@
     <num_buttons>5</num_buttons>
     <buttons names="Thrust,Fire,Smart Bomb,Hyperspace,Coin,Start,-,Pause,Reverse,-,Advance,Auto Up,HS Reset" default="A,B,X,Y,Select,Start,L,R"/>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="defender.zip">
-        <part crc="7a1e5998" name="0"/>
-        <part crc="4c2616a3" name="7"/>
-        <part crc="7b146003" name="9"/>
-        <part crc="6d748030" name="6"/>
-        <part crc="52d5438b" name="8"/>
-        <part crc="4a270340" name="5"/>
-        <part crc="e13f457c" name="4"/>
-        <part repeat="0x800">00</part>
-        <part crc="ebc93622" name="1"/>
-        <part crc="2a4f4f44" name="2"/>
-        <part crc="a4112f91" name="3"/>
-        <part repeat="0x800">00</part>
-        <part crc="f122d9c9" name="defcmnda.snd"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -62,8 +45,26 @@
         </part>
     </rom>
 
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="defence.zip|defender.zip">
+        <part crc="7a1e5998" name="0"/>
+        <part crc="4c2616a3" name="7"/>
+        <part crc="7b146003" name="9"/>
+        <part crc="6d748030" name="6"/>
+        <part crc="52d5438b" name="8"/>
+        <part crc="4a270340" name="5"/>
+        <part crc="e13f457c" name="4"/>
+        <part repeat="0x800">00</part>
+        <part crc="ebc93622" name="1"/>
+        <part crc="2a4f4f44" name="2"/>
+        <part crc="a4112f91" name="3"/>
+        <part repeat="0x800">00</part>
+        <part crc="f122d9c9" name="defcmnda.snd"/>
+    </rom>
+
     <!-- Index 4: NVRAM -->
-    <nvram index="4" size="256"/>
+    <rom index="4"></rom>
+    <nvram index="4" size="256"></nvram>
 
     <remark>Defence Command (Bootleg Of Defender) (bootleg (Outer Limits))</remark>
     <mratimestamp>20261018000000</mratimestamp>

@@ -27,6 +27,24 @@
     <num_buttons>0</num_buttons>
     <buttons names="-,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,Advance,Auto Up,HS Reset" default="Select,Start,R,L"/>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            09 10 00 00 00 00 00 00 00 00 00 00 80 80 80 80
+            80 80 80 80 13 03 04 14 00 00 00 00 00 00 00 00
+            00 00 00 00 2E 16 00 2F 11 12 15 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 01 02 03 04 05 06 07 00 01 02 03
+            04 05 06 07 00 01 02 03 04 05 06 07 00 01 02 03
+            04 05 06 07 00 01 02 03 04 05 06 07 00 01 02 03
+            04 05 06 07 00 01 02 03 04 05 06 07 00 01 02 03
+            04 05 06 07 00 01 02 03 04 05 06 07 08 FF FF FF
+            FF 09 0A 0B FF FF FF 0C 0D 0E 0F 10 FF FF FF FF
+            FF FF FF FF FF FF FF FF FF
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="playball.zip">
         <part crc="7ba8fd71" name="playball.01"/>
@@ -48,26 +66,9 @@
         <part crc="f3076f9f" name="playball.snd"/>
     </rom>
 
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            09 10 00 00 00 00 00 00 00 00 00 00 80 80 80 80
-            80 80 80 80 13 03 04 14 00 00 00 00 00 00 00 00
-            00 00 00 00 2E 16 00 2F 11 12 15 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 01 02 03 04 05 06 07 00 01 02 03
-            04 05 06 07 00 01 02 03 04 05 06 07 00 01 02 03
-            04 05 06 07 00 01 02 03 04 05 06 07 00 01 02 03
-            04 05 06 07 00 01 02 03 04 05 06 07 00 01 02 03
-            04 05 06 07 00 01 02 03 04 05 06 07 08 FF FF FF
-            FF 09 0A 0B FF FF FF 0C 0D 0E 0F 10 FF FF FF FF
-            FF FF FF FF FF FF FF FF FF
-        </part>
-    </rom>
-
     <!-- Index 4: NVRAM -->
-    <nvram index="4" size="1024"/>
+    <rom index="4"></rom>
+    <nvram index="4" size="1024"></nvram>
 
     <remark>PlayBall! (Williams)</remark>
     <mratimestamp>20261018000000</mratimestamp>

@@ -27,23 +27,6 @@
     <num_buttons>5</num_buttons>
     <buttons names="Thrust,Fire,Smart Bomb,Hyperspace,Coin,Start,-,Pause,Reverse,-,Advance,Auto Up,HS Reset" default="A,B,X,Y,Select,Start,L,R"/>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="defender.zip">
-        <part crc="93012991" name="defenderw/rom9.bin"/>
-        <part crc="4bdd8dc4" name="defenderw/rom12.bin"/>
-        <part crc="5227fc0b" name="defenderw/rom8.bin"/>
-        <part crc="d068f0c5" name="rom11.bin"/>
-        <part crc="fef4cb77" name="st_rom2.bin"/>
-        <part crc="49b50b40" name="defcmnda.5"/>
-        <part crc="43d42a1b" name="st_rom7.bin"/>
-        <part repeat="0x800">00</part>
-        <part crc="5af871e3" name="defenderw/rom1.bin"/>
-        <part crc="1126adc9" name="defenderw/rom2.bin"/>
-        <part crc="4097b46b" name="st_rom10.bin"/>
-        <part repeat="0x800">00</part>
-        <part crc="fefd5b48" name="video_sound_rom_1.ic12"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -62,8 +45,26 @@
         </part>
     </rom>
 
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="defenderw.zip|defender.zip">
+        <part crc="93012991" name="rom9.bin"/>
+        <part crc="4bdd8dc4" name="rom12.bin"/>
+        <part crc="5227fc0b" name="rom8.bin"/>
+        <part crc="d068f0c5" name="rom11.bin"/>
+        <part crc="fef4cb77" name="rom7.bin"/>
+        <part crc="49b50b40" name="rom10.bin"/>
+        <part crc="43d42a1b" name="rom6.bin"/>
+        <part repeat="0x800">00</part>
+        <part crc="5af871e3" name="rom1.bin"/>
+        <part crc="1126adc9" name="rom2.bin"/>
+        <part crc="4097b46b" name="rom3.bin"/>
+        <part repeat="0x800">00</part>
+        <part crc="fefd5b48" name="video_sound_rom_1.ic12"/>
+    </rom>
+
     <!-- Index 4: NVRAM -->
-    <nvram index="4" size="256"/>
+    <rom index="4"></rom>
+    <nvram index="4" size="256"></nvram>
 
     <remark>Defender (White Label) (Williams)</remark>
     <mratimestamp>20261018000000</mratimestamp>
