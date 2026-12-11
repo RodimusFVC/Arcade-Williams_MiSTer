@@ -4,7 +4,7 @@ set_global_assignment -name SYSTEMVERILOG_FILE rtl/ram_pool_pkg.sv
 set_global_assignment -name SYSTEMVERILOG_FILE Arcade-Williams.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/williams_dispatcher.sv
 # UPDCTL-2026-10-25: Game Options > Controls: Updated (Defender family, Stargate)
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/williams_updctl.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/dispatcher/williams_updctl.sv
 
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/williams1/williams1_main.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/williams_sc/williams_sc.sv
@@ -39,4 +39,4 @@ set_global_assignment -name VERILOG_FILE rtl/mister_custom/pause.v
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/mister_custom/controllers.sv
 
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/ram_rom/dpram_dc.sv
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/ram_rom/rom_pool.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/dispatcher/rom_pool.sv
