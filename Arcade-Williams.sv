@@ -119,6 +119,7 @@ always @(posedge CLK_SYS) begin
 end
 
 wire game_vert = game_flags[4];
+wire tb_game   = (game_var == 8'd15);              // Speed Ball: the only trackball set
 wire vert_view = game_vert & ~status[12];
 
 wire [1:0] ar = status[9:8];
@@ -136,8 +137,9 @@ localparam CONF_STR = {
 	"P1O[44:41],V Position (CRT),0,+1,+2,+3,+4,+5,+6,+7,-8,-7,-6,-5,-4,-3,-2,-1;",
 	"P1OGI,Scandoubler Fx,None,HQ2x,CRT 25%,CRT 50%,CRT 75%;",
 	"-;",
-	"H1P5,Game Options;",
+	"H3P5,Game Options;",
 	"H1P5O[29:28],Controls,Standard,Mode 1,Mode 2;",
+	"H2P5O[48:45],Trackball Speed,1.0x,0.75x,0.5x,0.25x,0.125x,1.25x,1.5x,2.0x,2.5x,3.0x,3.5x,4.0x,5.0x,6.0x,7.0x,8.0x;",
 	"P3,Pause Options;",
 	"P3OJ,Pause when OSD is open,On,Off;",
 	"P3OK,Dim video after 10s,On,Off;",
@@ -165,7 +167,7 @@ hps_io #(.CONF_STR(CONF_STR)) hps_io
 
 	.buttons(buttons),
 	.status(status),
-	.status_menumask({~upd_flags[0], direct_video}),
+	.status_menumask({~(upd_flags[0] | tb_game), ~tb_game, ~upd_flags[0], direct_video}),   // H3 page, H2 Speed Ball, H1 Controls
 
 	.ioctl_download(ioctl_download),
 	.ioctl_upload(ioctl_upload),
@@ -300,13 +302,13 @@ ctl_mouse u_ms(.clk(CLK_SYS), .ps2_mouse(ps2_mouse), .ev(ms_ev), .dx(ms_dx), .dy
 ctl_tick #(.MODE(1), .DW(14)) u_tbt(.clk(CLK_SYS), .pause(pause_cpu), .vblank(1'b0), .period(14'd16383), .tick(tb_tick));
 ctl_trackball #(.CW(16), .OUT_W(8), .MOUSE_SH(7), .STICK_RSH(0), .DPAD_STEP(64), .DZ(24), .LIVE_ANY(1)) u_tb0
 (
-	.clk(CLK_SYS), .reset(1'b0), .pause(pause_cpu), .rev(2'b10), .unit_sh(2'd0), .base_sh(4'd8), .speed(2'd0),
+	.clk(CLK_SYS), .reset(1'b0), .pause(pause_cpu), .rev(2'b10), .unit_sh(2'd0), .base_sh(4'd8), .speed(2'd0), .osd_sens(status[47:45]), .sens_fast(status[48]),
 	.mouse_ev(ms_ev), .mouse_dx(ms_dx), .mouse_dy(ms_dy), .spinner(9'd0), .quad_ce(2'b00), .quad_dir(2'b00),
 	.tick(tb_tick), .stick_en(1'b1), .stick(joy_a0), .dpad(dir1), .x(track_x0), .y(track_y0), .dir(track_dir0)
 );
 ctl_trackball #(.CW(16), .OUT_W(8), .MOUSE_SH(7), .STICK_RSH(0), .DPAD_STEP(64), .DZ(24), .LIVE_ANY(1)) u_tb1
 (
-	.clk(CLK_SYS), .reset(1'b0), .pause(pause_cpu), .rev(2'b10), .unit_sh(2'd0), .base_sh(4'd8), .speed(2'd0),
+	.clk(CLK_SYS), .reset(1'b0), .pause(pause_cpu), .rev(2'b10), .unit_sh(2'd0), .base_sh(4'd8), .speed(2'd0), .osd_sens(status[47:45]), .sens_fast(status[48]),
 	.mouse_ev(1'b0), .mouse_dx(10'd0), .mouse_dy(10'd0), .spinner(9'd0), .quad_ce(2'b00), .quad_dir(2'b00),
 	.tick(tb_tick), .stick_en(1'b1), .stick(joy_a1), .dpad(dir2), .x(track_x1), .y(track_y1), .dir(track_dir1)
 );
