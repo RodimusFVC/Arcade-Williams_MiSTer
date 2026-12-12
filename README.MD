@@ -89,7 +89,7 @@ Default MiSTer gamepad mapping:
 | Colony 7 | 8-way | Button 1 | Button 2 | Button 3 | – | Coin | Start 1P | Start 2P | Pause |
 | Stargate | 2-way vertical | Thrust | Fire | Smart Bomb | Hyperspace | Coin | Start | Reverse | Inviso |
 | Bubbles | 4-way | – | – | – | – | Coin | Start 1P | Start 2P | Pause |
-| Conquest | Dial: mouse X, left analog stick or D-pad | Fire | Thrust | – | – | Coin | Start 1P | Start 2P | Pause |
+| Conquest | Dial: mouse X, left analog stick or D-pad | Fire | Thrust | – | – | – | Start 1P | Start 2P | Pause |
 | Jin | 4-way | Button 1 | Button 2 | – | – | Coin | Start 1P | Start 2P | Pause |
 | Joust | 2-way horizontal | Flap | – | – | – | Coin | Start 1P | Start 2P | Pause |
 | Robotron 2084 | 8-way (move) + 8-way (fire) | Fire Right | Fire Down | Fire Up | Fire Left | Coin | Start | – | Pause |

@@ -1663,12 +1663,16 @@ typedef struct packed {
     logic        trg_en;
     logic        inta;
     logic        reti;
+    logic        iei_n;                 // daisy chain: 1 = a higher-priority device is in service (chip IEI low);
+                                        // 0 / '0 idle = top of the chain. Dispatcher: .iei(~iei_n)
 } z80ctc_i_t;
 typedef struct packed {
     logic  [7:0] dout;
     logic        int_n;
     logic  [7:0] ack_vector;
     logic  [3:0] zc_to;                 // ZC/TO pulse per channel
+    logic        ieo;                   // daisy out: next device's iei_n = ~ieo
+    logic        ack_oe;                // 1: this CTC answered the last inta; drive ack_vector in that INTA cycle
 } z80ctc_o_t;
 
 // Intel 8255 PPI (rtl/rodimus/i8255, every pin; TRI_PA / TRI_PB / TRI_PC set in the dispatcher). reset is on the bus.
@@ -1707,6 +1711,11 @@ typedef struct packed {
     logic  [7:0] pa_in;
     logic  [7:0] pb_in;
     logic        astb_n;
+    logic        bstb_n;                // port B strobe from the peripheral (as astb_n)
+    logic        iei_n;                 // daisy chain: 1 = a higher-priority device is in service (chip IEI low);
+                                        // 0 / '0 idle = top of the chain. Dispatcher: .iei(~iei_n)
+    logic        inta;                  // 1-clk: IM 2 acknowledge (M1 + IORQ) began
+    logic        reti;                  // 1-clk: RETI (ED 4D) fetched
 } z80pio_i_t;
 typedef struct packed {
     logic  [7:0] dout;
@@ -1715,6 +1724,10 @@ typedef struct packed {
     logic        pa_upd;
     logic        pb_upd;
     logic        ardy;
+    logic        ieo;                   // daisy out: next device's iei_n = ~ieo
+    logic        int_n;                 // /INT: AND every chained device's int_n into the CPU's
+    logic  [7:0] ack_vector;            // vector of the last acknowledge this PIO answered
+    logic        ack_oe;                // 1: this PIO answered the last inta; drive ack_vector in that INTA cycle
 } z80pio_o_t;
 
 // MM54104 Digitalker (rtl/rodimus/digitalker). reset is on the bus; the 1 MHz stream tick (ce) and the speech ROM
@@ -2225,9 +2238,11 @@ typedef struct packed {
 // power-on reset). ce = chip clock (phiM) enable: one sample per 72 ce (maniach: 3 MHz). cs_n / we_n / rd_n / a0 /
 // din = the chip's bus: a write happens when the /CS + /WR strobe ends, with A0 / D of its last clk (A0 0 = address,
 // 1 = data); rd_n has no effect on these types (dout is live: status for A0 = 0, 0xFF for A0 = 1). ic_n = /IC: a
-// falling edge resets registers, voices and timers (tie 1 if the board never pulses it). Outputs: dout = read data,
-// irq_n = /IRQ (timer A / B flags), snd = sound (signed; 32768 = full scale), sample_ce = one clk when snd
-// changes, ovf = sticky: a bus event was dropped (write rate outside the chip README's contract)
+// falling edge resets registers, voices and timers (tie 1 if the board never pulses it). opl2 = chip select of a
+// TYPE 2 instance (1 = YM3812, 0 = YM3526), taken while rst is high; ignored by TYPE 0 / 1; last field, so 0 = YM3526 /
+// no change (tie 0 where unused). Outputs: dout = read data, irq_n = /IRQ (timer A / B flags), snd = sound (signed;
+// 32768 = full scale), sample_ce = one clk when snd changes, ovf = sticky: a bus event was dropped (write rate outside
+// the chip README's contract)
 typedef struct packed {
     logic        rst;
     logic        ce;
@@ -2237,6 +2252,7 @@ typedef struct packed {
     logic        a0;
     logic  [7:0] din;
     logic        ic_n;
+    logic        opl2;
 } ym3526_i_t;
 
 typedef struct packed {
